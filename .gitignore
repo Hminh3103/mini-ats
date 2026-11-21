@@ -1,0 +1,9 @@
+.env
+vendor/
+/tests/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+storage/uploads/*
+!storage/uploads/.gitkeep

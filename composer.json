@@ -1,0 +1,14 @@
+{
+    "name": "nguyenhoangminh/mini-ats",
+    "description": "Mini ATS - HTML + PHP theo mô hình MVC + Service",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Core\\": "core/"
+        }
+    }
+}
