@@ -1,6 +1,5 @@
 .env
 vendor/
-/tests/
 .DS_Store
 Thumbs.db
 .idea/
