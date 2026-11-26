@@ -15,7 +15,8 @@ mini-ats/
 │   ├── Model/           # Truy cập dữ liệu qua PDO
 │   └── View/            # Template PHP/HTML; layouts/ chứa khung chung
 ├── config/              # app.php, database.php (đọc từ .env)
-├── database/migrations/ # SQL tạo bảng
+├── database/schema.sql  # SQL tạo database và các bảng
+├── resources/css/app.css # Nguồn Tailwind CSS (build ra public/assets/css/app.css)
 ├── storage/uploads/     # Khu vực dành cho tệp tải lên, bên ngoài public/
 ├── tests/               # Kiểm tra nghiệp vụ trên máy local, Git bỏ qua
 ├── .env.example         # Mẫu biến môi trường
@@ -50,23 +51,36 @@ Quy tắc phân lớp:
    Chỉnh `DB_*` cho đúng máy.
 3. Tạo database:
    ```bash
-   mysql -u root -p < database/migrations/001_create_tables.sql
+   mysql -u root -p < database/schema.sql
    ```
+   Thiết kế chi tiết các bảng: `docs/database-design.md`.
 4. Chạy thử bằng PHP built-in server:
    ```bash
    php -S localhost:8000 -t public
    ```
-   Mở http://localhost:8000 để xem tổng quan tuyển dụng. Đường dẫn `/jobs` mở danh sách và bộ lọc, còn `/jobs/create` mở biểu mẫu thêm vị trí. Các mục Ứng viên, Hồ sơ & phỏng vấn, Công ty, Quản trị và Tài khoản trên thanh điều hướng là màn hình xem trước với dữ liệu minh họa.
+   Mở http://localhost:8000 để xem tổng quan tuyển dụng. Đường dẫn `/jobs` mở danh sách và bộ lọc, còn `/jobs/create` mở biểu mẫu thêm vị trí. Mỗi tin phải thuộc một công ty có `status = 'active'` trong bảng `companies`; khi chưa có chức năng quản lý công ty, thêm thủ công, ví dụ `INSERT INTO companies (name, status) VALUES ('Công ty mẫu', 'active');`. Các mục Ứng viên, Hồ sơ & phỏng vấn, Công ty, Quản trị và Tài khoản trên thanh điều hướng là màn hình xem trước với dữ liệu minh họa.
 
 ### Chạy bằng XAMPP
 
-1. Bật **Apache** và **MySQL** trong XAMPP Control Panel. Nếu chưa có bảng `jobs` trong database `mini_ats`, nhập `database/migrations/001_create_tables.sql` qua phpMyAdmin.
+1. Bật **Apache** và **MySQL** trong XAMPP Control Panel. Nếu chưa có database `mini_ats`, nhập `database/schema.sql` qua phpMyAdmin.
 2. Với alias `/BE1` trỏ tới thư mục chứa dự án, mở http://localhost/BE1/mini-ats/public/. Nếu dùng VirtualHost riêng, đặt `DocumentRoot` vào thư mục `public/` và mở URL của VirtualHost.
 3. Apache cần bật `mod_rewrite` và cho phép các chỉ thị trong `.htaccess` (cấu hình XAMPP `AllowOverride All` đáp ứng yêu cầu này).
 
+## Giao diện với Tailwind CSS
+
+Dự án dùng Tailwind CSS v4 qua `@tailwindcss/cli` (cần Node.js 20+). Nguồn CSS nằm ở `resources/css/app.css`, khai báo design token theo `DESIGN.md` (ví dụ `bg-primary`, `text-ink`, `bg-canvas-parchment`, `font-display`) và quét class trong `app/View/` và `public/assets/js/`.
+
+```bash
+npm install        # cài Tailwind lần đầu
+npm run dev        # build lại tự động khi sửa view
+npm run build      # build bản rút gọn trước khi bàn giao
+```
+
+Kết quả build là `public/assets/css/app.css`; layout nhúng bằng `<link rel="stylesheet" href="/assets/css/app.css">` (hoặc đường dẫn tương ứng khi chạy dưới alias XAMPP). Không sửa trực tiếp file build.
+
 ## Thêm một tính năng mới (ví dụ: ứng viên)
 
-1. Dùng bảng `candidates` trong migration khởi tạo. Nếu cần đổi schema, tạo migration mới với số kế tiếp.
+1. Dùng các bảng `users`, `candidate_profiles`, `cvs` trong `database/schema.sql`. Nếu cần đổi schema, sửa `database/schema.sql`.
 2. Tạo `app/Model/Candidate.php` để đọc và ghi dữ liệu ứng viên bằng PDO.
 3. Tạo `app/Service/CandidateService.php` chứa validate và nghiệp vụ.
 4. Tạo `app/Controller/CandidateController.php` với action nhận `Request $request`.

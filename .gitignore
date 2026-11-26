@@ -1,8 +1,42 @@
+# ===== Môi trường & bí mật =====
+# Cấu hình máy local chứa mật khẩu DB; chỉ commit .env.example
 .env
-vendor/
-.DS_Store
-Thumbs.db
+.env.*
+!.env.example
+
+# ===== Phụ thuộc =====
+/vendor/
+/node_modules/
+composer.phar
+
+# ===== Dữ liệu sinh ra khi chạy =====
+# File người dùng upload (CV...) không đưa lên repo, giữ .gitkeep để thư mục tồn tại
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/logs/
+/storage/cache/
+*.log
+npm-debug.log*
+
+# ===== Test local =====
+# Theo AGENTS.md: thư mục tests/ là kiểm thử local, chỉ giữ .gitkeep
+/tests/*
+!/tests/.gitkeep
+.phpunit.result.cache
+.phpunit.cache/
+
+# ===== Ghi chú cá nhân =====
+/note.md
+
+# ===== Claude Code =====
+# launch.json dùng chung cho dự án; cấu hình riêng từng máy thì bỏ qua
+.claude/settings.local.json
+
+# ===== Editor & hệ điều hành =====
 .idea/
 .vscode/
-storage/uploads/*
-!storage/uploads/.gitkeep
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

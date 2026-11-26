@@ -18,6 +18,11 @@ Mini ATS is a server-rendered PHP 8.1+ and HTML application organized as MVC + S
 - Add schema changes as the next numbered SQL migration in `database/migrations/`. Preserve existing data and verify migrations against a disposable database before applying them to an existing database.
 - Follow the environment-based configuration in `config/`. Document new settings in `.env.example` using example values. Keep secrets in the environment or local `.env` and uploads under `storage/uploads/` outside the document root.
 
+## Comment language
+
+- Write code comments in Vietnamese. Explain reasons, business rules, or unclear context; do not add comments to self-explanatory code.
+- Maintain variable, function, class names, and technical documentation according to the project's existing conventions; the only mandatory language requirement is that code comments must be written in Vietnamese.
+
 ## Tests
 
 - Put local business-rule tests in `tests/`. If present, follow `tests/job-validation.php` for validation checks that run without a database.
