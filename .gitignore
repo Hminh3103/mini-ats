@@ -29,8 +29,8 @@ npm-debug.log*
 /note.md
 
 # ===== Claude Code =====
-# launch.json dùng chung cho dự án; cấu hình riêng từng máy thì bỏ qua
-.claude/settings.local.json
+# Dự án chạy bằng XAMPP nên cấu hình Claude Code chỉ dùng trên máy cá nhân
+/.claude/
 
 # ===== Editor & hệ điều hành =====
 .idea/
