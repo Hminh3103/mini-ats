@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý CV - Mini ATS</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-canvas-parchment">
+  <header class="sticky top-0 z-20 border-b border-hairline bg-canvas/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
+      <a href="../" class="flex shrink-0 items-center"><img src="../assets/images/Logo-ATS.png" alt="Mini ATS" class="h-9 w-auto"></a>
+
+      <nav aria-label="Điều hướng chính" class="min-w-0 flex-1 overflow-x-auto">
+        <ul class="flex items-center gap-1 text-sm md:justify-center">
+                      <li>
+              <a href="../"                  class="block whitespace-nowrap rounded-full px-3 py-1.5 transition text-ink-muted-80 hover:text-ink">
+                Việc làm              </a>
+            </li>
+                  </ul>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+                  <a href="../notifications" aria-label="Thông báo (3 chưa đọc)"
+             class="relative rounded-full p-2 hover:bg-canvas-parchment text-ink-muted-80 hover:text-ink">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>            <span class="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white" aria-hidden="true">3</span>
+          </a>
+          <div class="relative" data-menu>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
+          aria-label="Mở menu tài khoản"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+    NA  </button>
+  <div id="user-menu" role="menu" hidden data-menu-panel
+       class="absolute right-0 z-30 mt-2 w-60 rounded-xl border border-hairline bg-canvas p-1.5 shadow-lg">
+    <div class="px-3 py-2">
+      <p class="truncate text-sm font-semibold">Nguyễn Văn An</p>
+      <p class="truncate text-xs text-ink-muted-48">an.nguyen@example.com</p>
+    </div>
+    <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+                      <a role="menuitem" href="../candidate/saved-jobs"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span class="flex-1">Việc đã lưu</span>
+              </a>
+                      <a role="menuitem" href="../candidate/applications"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/></svg><span class="flex-1">Hồ sơ ứng tuyển</span>
+              </a>
+                      <a role="menuitem" href="../candidate/interviews"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM16 3v4M8 3v4M4 10h16"/></svg><span class="flex-1">Lịch phỏng vấn</span>
+              </a>
+                      <a role="menuitem" href="../notifications"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="flex-1">Thông báo</span>
+        <span class="rounded-full bg-red-600 px-1.5 text-[10px] font-semibold text-white">3</span>      </a>
+                  <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+                          <a role="menuitem" href="../candidate/profile"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/></svg><span class="flex-1">Hồ sơ cá nhân</span>
+              </a>
+                      <a role="menuitem" href="../candidate/cvs" aria-current="page"         class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none font-semibold text-primary">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg><span class="flex-1">Quản lý CV</span>
+              </a>
+                      <a role="menuitem" href="../account/password"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg><span class="flex-1">Đổi mật khẩu</span>
+              </a>
+        <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+    <form action="../login" method="post">
+      <button type="submit" role="menuitem"
+              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 focus:bg-red-50 focus:outline-none">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></svg>Đăng xuất
+      </button>
+    </form>
+  </div>
+</div>
+              </div>
+    </div>
+  </header>
+  <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="font-display text-2xl font-semibold tracking-tight">Quản lý CV</h1>
+        <p class="mt-1 text-sm text-ink-muted-48">Lưu tối đa 5 CV. CV mặc định được chọn sẵn khi ứng tuyển.</p>
+      </div>
+    </div>
+
+    <form action="../candidate/cvs" method="post" enctype="multipart/form-data" class="card mb-6 p-6">
+      <h2 class="mb-4 font-semibold">Tải CV mới</h2>
+      <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_1.4fr_auto] md:items-end">
+        <div>
+          <label for="cv_title" class="form-label">Tên CV <span class="text-red-600">*</span></label>
+          <input id="cv_title" name="title" required maxlength="150" placeholder="VD: CV Backend PHP" class="form-input">
+        </div>
+        <div>
+          <span class="form-label">Tệp CV <span class="text-red-600">*</span></span>
+          <label for="cv_file" class="flex h-11 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-hairline bg-surface-pearl px-3 text-sm hover:border-primary focus-within:ring-2 focus-within:ring-primary-focus/30">
+            <span class="text-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></span>
+            <span id="cv_file_name" data-empty="Chọn tệp PDF, DOC, DOCX (tối đa 5MB)" class="truncate text-ink-muted-48">Chọn tệp PDF, DOC, DOCX (tối đa 5MB)</span>
+          </label>
+          <input id="cv_file" name="cv_file" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                 data-file-input="cv_file_name" class="sr-only">
+        </div>
+        <button type="submit" class="btn btn-primary h-11"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>Tải lên</button>
+      </div>
+      <label class="mt-4 flex items-center gap-2 text-sm text-ink-muted-80">
+        <input type="checkbox" name="is_default" value="1" class="h-4 w-4 accent-primary"> Đặt làm CV mặc định
+      </label>
+    </form>
+
+    <ul class="space-y-3">
+              <li class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+          <span class="w-fit rounded-xl p-3 bg-red-50 text-red-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <div class="min-w-0 flex-1">
+            <p class="flex flex-wrap items-center gap-2 font-semibold">
+              CV Backend PHP 2026              <span class="badge bg-primary/10 text-primary ring-primary/20">Mặc định</span>            </p>
+            <p class="mt-0.5 truncate text-xs text-ink-muted-48">cv-backend-php.pdf · 245 KB · Tải lên 12/11/2026 · Đã dùng cho 3 hồ sơ</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a href="../candidate/cvs" class="btn btn-ghost btn-sm" aria-label="Tải xuống CV Backend PHP 2026"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Tải xuống</a>
+                        <button type="button" data-dialog-open="delete-cv" class="btn btn-ghost-danger btn-sm" aria-label="Xóa CV Backend PHP 2026"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Xóa</button>
+          </div>
+        </li>
+              <li class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+          <span class="w-fit rounded-xl p-3 bg-red-50 text-red-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <div class="min-w-0 flex-1">
+            <p class="flex flex-wrap items-center gap-2 font-semibold">
+              CV Fullstack                          </p>
+            <p class="mt-0.5 truncate text-xs text-ink-muted-48">cv-fullstack.pdf · 318 KB · Tải lên 02/10/2026 · Đã dùng cho 1 hồ sơ</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a href="../candidate/cvs" class="btn btn-ghost btn-sm" aria-label="Tải xuống CV Fullstack"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Tải xuống</a>
+                          <form action="../candidate/cvs" method="post"><button type="submit" class="btn btn-ghost btn-sm">Đặt mặc định</button></form>
+                        <button type="button" data-dialog-open="delete-cv" class="btn btn-ghost-danger btn-sm" aria-label="Xóa CV Fullstack"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Xóa</button>
+          </div>
+        </li>
+              <li class="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+          <span class="w-fit rounded-xl p-3 bg-sky-50 text-sky-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <div class="min-w-0 flex-1">
+            <p class="flex flex-wrap items-center gap-2 font-semibold">
+              CV tiếng Anh                          </p>
+            <p class="mt-0.5 truncate text-xs text-ink-muted-48">resume-en.docx · 96 KB · Tải lên 15/08/2026 · Đã dùng cho 0 hồ sơ</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a href="../candidate/cvs" class="btn btn-ghost btn-sm" aria-label="Tải xuống CV tiếng Anh"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Tải xuống</a>
+                          <form action="../candidate/cvs" method="post"><button type="submit" class="btn btn-ghost btn-sm">Đặt mặc định</button></form>
+                        <button type="button" data-dialog-open="delete-cv" class="btn btn-ghost-danger btn-sm" aria-label="Xóa CV tiếng Anh"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Xóa</button>
+          </div>
+        </li>
+          </ul>
+  </main>
+<dialog id="delete-cv" class="modal" aria-labelledby="delete-cv-title">
+  <form action="../candidate/cvs" method="post" class="p-6">
+    <h2 id="delete-cv-title" class="font-display text-lg font-semibold">Xóa CV này?</h2>
+    <p class="mt-2 text-sm text-ink-muted-80">CV sẽ bị xóa khỏi danh sách. Các hồ sơ đã nộp trước đó vẫn giữ bản sao CV tại thời điểm ứng tuyển.</p>
+        <div class="mt-6 flex justify-end gap-2">
+      <button type="button" data-dialog-close class="btn btn-secondary">Hủy bỏ</button>
+      <button type="submit" class="btn btn-danger">Xóa CV</button>
+    </div>
+  </form>
+</dialog>
+  <footer class="mt-auto bg-surface-tile-1 text-body-muted">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p><span class="font-semibold text-white">Mini ATS</span> — Nền tảng kết nối ứng viên và nhà tuyển dụng.</p>
+      <p class="text-ink-muted-48">&copy; 2026 Mini ATS. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

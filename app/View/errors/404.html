@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Không tìm thấy trang - Mini ATS</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-canvas-parchment">
+
+  <!-- ===================== HEADER: logo | menu | nút đăng nhập ===================== -->
+  <header class="sticky top-0 z-20 border-b border-hairline bg-canvas/90 backdrop-blur">
+    <div class="mx-auto grid h-16 max-w-6xl grid-cols-3 items-center px-4">
+      <div class="flex items-center">
+        <a href="./" class="flex items-center">
+          <img src="assets/images/Logo-ATS.png" alt="Mini ATS" class="h-9 w-auto">
+        </a>
+      </div>
+
+      <nav class="flex justify-center" aria-label="Điều hướng chính">
+        <ul class="flex items-center gap-6 text-sm">
+          <li><a href="./" class="text-ink-muted-80 hover:text-primary">Trang chủ</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex justify-end">
+        <a href="login"
+           class="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-primary-focus">
+          Đăng nhập
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+    <p class="font-display text-6xl font-semibold text-primary">404</p>
+    <h1 class="mt-4 font-display text-2xl font-semibold">Không tìm thấy trang</h1>
+    <p class="mt-2 text-sm text-ink-muted-48">Trang bạn tìm không tồn tại hoặc đã bị xóa.</p>
+    <a href="./"
+       class="mt-6 rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-primary-focus">
+      Về trang chủ
+    </a>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-surface-tile-1 text-body-muted">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-semibold text-white">Mini ATS</p>
+        <p class="mt-2 text-sm leading-relaxed">Nền tảng kết nối ứng viên và nhà tuyển dụng.</p>
+      </div>
+      <div>
+        <p class="mb-3 text-sm font-semibold text-white">Liên hệ</p>
+        <ul class="space-y-2 text-sm">
+          <li>Email: <a href="mailto:contact@example.com" class="hover:text-primary-on-dark">contact@example.com</a></li>
+          <li>Điện thoại: <a href="tel:+84000000000" class="hover:text-primary-on-dark">(+84) 000 000 000</a></li>
+          <li>Địa chỉ: 123 Đường ABC, Quận 1, TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-3 text-sm font-semibold text-white">Liên kết</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="./" class="hover:text-primary-on-dark">Trang chủ</a></li>
+          <li><a href="login" class="hover:text-primary-on-dark">Đăng nhập</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-ink-muted-48">
+        &copy; 2026 Mini ATS. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

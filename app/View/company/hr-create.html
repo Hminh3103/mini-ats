@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tạo tài khoản HR - Mini ATS</title>
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body class="min-h-screen bg-canvas-parchment">
+  <div class="flex min-h-screen">
+    <!-- Thanh bên: ẩn trên màn hình nhỏ, mở bằng nút menu (app.js) -->
+    <aside id="sidebar" data-sidebar
+           class="fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-hairline bg-canvas lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-hairline px-5">
+        <a href="../../"><img src="../../assets/images/Logo-ATS.png" alt="Mini ATS - Về trang chủ" class="h-8 w-auto"></a>
+        <button type="button" data-sidebar-close aria-label="Đóng menu" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="px-5 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted-48">Tài khoản công ty</p>
+      <nav aria-label="Menu quản lý" class="flex-1 space-y-1 overflow-y-auto px-3">
+                  <a href="../../company/dashboard" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="flex-1">Tổng quan</span>
+                      </a>
+                  <a href="../../company/profile" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg><span class="flex-1">Hồ sơ công ty</span>
+                      </a>
+                  <a href="../../company/hr" class="nav-link" aria-current="page">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="flex-1">Tài khoản HR</span>
+                      </a>
+              </nav>
+      <div class="border-t border-hairline p-3">
+        <a href="../../account/password" class="nav-link"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg>Đổi mật khẩu</a>
+      </div>
+    </aside>
+    <div data-sidebar-backdrop hidden class="fixed inset-0 z-30 bg-black/30 lg:hidden"></div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-hairline bg-canvas/90 px-4 backdrop-blur sm:px-6">
+        <button type="button" data-sidebar-open aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <p class="hidden truncate text-sm text-ink-muted-48 sm:block">
+          Công ty TNHH Phần mềm ABC        </p>
+        <div class="ml-auto flex items-center gap-2">
+                    <div class="relative" data-menu>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
+          aria-label="Mở menu tài khoản"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+    AB  </button>
+  <div id="user-menu" role="menu" hidden data-menu-panel
+       class="absolute right-0 z-30 mt-2 w-60 rounded-xl border border-hairline bg-canvas p-1.5 shadow-lg">
+    <div class="px-3 py-2">
+      <p class="truncate text-sm font-semibold">Công ty TNHH Phần mềm ABC</p>
+      <p class="truncate text-xs text-ink-muted-48">admin@abc-soft.vn</p>
+    </div>
+    <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+                      <a role="menuitem" href="../../account/password"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg><span class="flex-1">Đổi mật khẩu</span>
+              </a>
+        <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+    <form action="../../login" method="post">
+      <button type="submit" role="menuitem"
+              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 focus:bg-red-50 focus:outline-none">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></svg>Đăng xuất
+      </button>
+    </form>
+  </div>
+</div>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="min-w-0">
+                          <a href="../../company/hr" class="mb-2 inline-flex items-center gap-1 text-sm text-ink-muted-48 hover:text-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tài khoản HR</a>
+                        <h1 class="font-display text-2xl font-semibold tracking-tight">Tạo tài khoản HR</h1>
+            <p class="mt-1 text-sm text-ink-muted-48">Tài khoản được gắn với Công ty TNHH Phần mềm ABC và không thể chuyển sang công ty khác.</p>          </div>
+                  </div>
+        <form action="../../company/hr/create" method="post" class="card max-w-2xl space-y-5 p-6">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="full_name" class="form-label">Họ và tên <span class="text-red-600">*</span></label>
+      <input id="full_name" name="full_name" required maxlength="150" autocomplete="off" class="form-input">
+    </div>
+    <div>
+      <label for="email" class="form-label">Email đăng nhập <span class="text-red-600">*</span></label>
+      <input id="email" name="email" type="email" required maxlength="190" spellcheck="false" autocomplete="off" class="form-input">
+    </div>
+    <div>
+      <label for="phone" class="form-label">Số điện thoại</label>
+      <input id="phone" name="phone" type="tel" maxlength="30" class="form-input">
+    </div>
+    <div>
+      <label for="password" class="form-label">Mật khẩu tạm <span class="text-red-600">*</span></label>
+      <input id="password" name="password" type="password" required minlength="8" maxlength="255" autocomplete="new-password" class="form-input" aria-describedby="pw-hint">
+      <p id="pw-hint" class="form-hint">HR nên đổi mật khẩu sau lần đăng nhập đầu tiên.</p>
+    </div>
+    <div>
+      <label for="password_confirmation" class="form-label">Nhập lại mật khẩu <span class="text-red-600">*</span></label>
+      <input id="password_confirmation" name="password_confirmation" type="password" required maxlength="255" autocomplete="new-password" class="form-input">
+    </div>
+  </div>
+  <div class="rounded-xl bg-canvas-parchment p-4 text-sm text-ink-muted-80">
+    <p class="font-medium text-ink">Quyền của HR</p>
+    <ul class="mt-2 list-disc space-y-1 pl-5">
+      <li>Đăng và quản lý tin tuyển dụng của công ty.</li>
+      <li>Xem, xét duyệt hồ sơ ứng tuyển và quản lý lịch phỏng vấn.</li>
+      <li>Không được sửa hồ sơ công ty hay quản lý tài khoản HR khác.</li>
+    </ul>
+  </div>
+  <div class="flex justify-end gap-2 border-t border-divider-soft pt-5">
+    <a href="../../company/hr" class="btn btn-secondary">Hủy</a>
+    <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+  </div>
+</form>
+      </main>
+    </div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

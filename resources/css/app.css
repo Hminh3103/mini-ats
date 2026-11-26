@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
 
-/* Quét class Tailwind trong view PHP và JS công khai */
+/* Quét class Tailwind trong app/View và JS công khai */
 @source "../../app/View";
 @source "../../public/assets/js";
 
@@ -35,4 +35,46 @@
   body {
     @apply bg-canvas font-sans text-ink antialiased;
   }
+  /* fieldset mặc định có min-width: min-content, làm tràn ngang trên màn hình nhỏ */
+  fieldset {
+    min-width: 0;
+  }
+}
+
+/* Thành phần dùng chung cho các màn hình (form, nút, thẻ, bảng, nhãn trạng thái) */
+@layer components {
+  .form-input {
+    @apply h-11 w-full rounded-xl border border-hairline bg-canvas px-3 text-sm placeholder:text-ink-muted-48 focus:border-primary-focus focus:outline-none focus:ring-2 focus:ring-primary-focus/30 disabled:bg-canvas-parchment disabled:text-ink-muted-48;
+  }
+  .form-textarea {
+    @apply min-h-28 w-full rounded-xl border border-hairline bg-canvas px-3 py-2.5 text-sm leading-relaxed placeholder:text-ink-muted-48 focus:border-primary-focus focus:outline-none focus:ring-2 focus:ring-primary-focus/30;
+  }
+  .form-label { @apply mb-1.5 block text-sm font-medium; }
+  .form-hint { @apply mt-1.5 text-xs text-ink-muted-48; }
+  .form-error { @apply mt-1.5 text-xs text-red-600; }
+  .is-invalid { @apply border-red-400 focus:border-red-500 focus:ring-red-500/20; }
+
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm { @apply h-8 rounded-lg px-3 text-xs; }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-focus; }
+  .btn-secondary { @apply border border-hairline bg-canvas text-ink hover:bg-canvas-parchment; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply text-ink-muted-80 hover:bg-canvas-parchment hover:text-ink; }
+  .btn-ghost-danger { @apply text-red-600 hover:bg-red-50; }
+
+  .card { @apply rounded-2xl border border-hairline bg-canvas; }
+  .badge { @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset; }
+
+  .data-table { @apply w-full text-left text-sm; }
+  .data-table th { @apply whitespace-nowrap border-b border-hairline bg-surface-pearl px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-muted-48; }
+  .data-table td { @apply border-b border-divider-soft px-4 py-3 align-middle; }
+  .data-table tbody tr:last-child td { @apply border-b-0; }
+  .data-table tbody tr:hover { @apply bg-surface-pearl; }
+
+  .nav-link { @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink-muted-80 transition hover:bg-canvas-parchment hover:text-ink; }
+  .nav-link[aria-current="page"] { @apply bg-primary/10 font-semibold text-primary; }
+
+  dialog.modal { @apply m-auto w-full max-w-md rounded-2xl border border-hairline bg-canvas p-0 text-ink shadow-xl backdrop:bg-black/40; }
 }
