@@ -1,0 +1,38 @@
+@import "tailwindcss" source(none);
+
+/* Quét class Tailwind trong view PHP và JS công khai */
+@source "../../app/View";
+@source "../../public/assets/js";
+
+/* Design tokens theo DESIGN.md */
+@theme {
+  --font-sans: "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary: #0066cc;
+  --color-primary-focus: #0071e3;
+  --color-primary-on-dark: #2997ff;
+  --color-ink: #1d1d1f;
+  --color-ink-muted-80: #333333;
+  --color-ink-muted-48: #7a7a7a;
+  --color-body-muted: #cccccc;
+  --color-divider-soft: #f0f0f0;
+  --color-hairline: #e0e0e0;
+  --color-canvas: #ffffff;
+  --color-canvas-parchment: #f5f5f7;
+  --color-surface-pearl: #fafafc;
+  --color-surface-tile-1: #272729;
+  --color-surface-tile-2: #2a2a2c;
+  --color-surface-tile-3: #252527;
+  --color-surface-chip: #d2d2d7;
+
+  /* Bo góc theo DESIGN.md: rounded.md (ô nhập) và rounded.lg (thẻ) */
+  --radius-field: 11px;
+  --radius-card: 18px;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+}
