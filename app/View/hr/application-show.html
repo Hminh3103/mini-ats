@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xét duyệt hồ sơ - Mini ATS</title>
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body class="min-h-screen bg-canvas-parchment">
+  <div class="flex min-h-screen">
+    <!-- Thanh bên: ẩn trên màn hình nhỏ, mở bằng nút menu (app.js) -->
+    <aside id="sidebar" data-sidebar
+           class="fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-hairline bg-canvas lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-hairline px-5">
+        <a href="../../"><img src="../../assets/images/Logo-ATS.png" alt="Mini ATS - Về trang chủ" class="h-8 w-auto"></a>
+        <button type="button" data-sidebar-close aria-label="Đóng menu" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="px-5 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted-48">Nhà tuyển dụng (HR)</p>
+      <nav aria-label="Menu quản lý" class="flex-1 space-y-1 overflow-y-auto px-3">
+                  <a href="../../hr/dashboard" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="flex-1">Tổng quan</span>
+                      </a>
+                  <a href="../../hr/jobs" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="flex-1">Tin tuyển dụng</span>
+                      </a>
+                  <a href="../../hr/applications" class="nav-link" aria-current="page">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/></svg><span class="flex-1">Hồ sơ ứng tuyển</span>
+                      </a>
+                  <a href="../../hr/interviews" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM16 3v4M8 3v4M4 10h16"/></svg><span class="flex-1">Lịch phỏng vấn</span>
+                      </a>
+                  <a href="../../hr/reports" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="flex-1">Thống kê</span>
+                      </a>
+                  <a href="../../hr/notifications" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="flex-1">Thông báo</span>
+                          <span class="rounded-full px-1.5 text-[10px] font-semibold text-white bg-red-600">5</span>
+                      </a>
+              </nav>
+      <div class="border-t border-hairline p-3">
+        <a href="../../account/password" class="nav-link"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg>Đổi mật khẩu</a>
+      </div>
+    </aside>
+    <div data-sidebar-backdrop hidden class="fixed inset-0 z-30 bg-black/30 lg:hidden"></div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-hairline bg-canvas/90 px-4 backdrop-blur sm:px-6">
+        <button type="button" data-sidebar-open aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <p class="hidden truncate text-sm text-ink-muted-48 sm:block">
+          Công ty TNHH Phần mềm ABC        </p>
+        <div class="ml-auto flex items-center gap-2">
+                      <a href="../../hr/notifications" aria-label="Thông báo (5 chưa đọc)" class="relative rounded-full p-2 text-ink-muted-80 hover:bg-canvas-parchment hover:text-ink">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>              <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-600" aria-hidden="true"></span>
+            </a>
+                    <div class="relative" data-menu>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
+          aria-label="Mở menu tài khoản"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+    TB  </button>
+  <div id="user-menu" role="menu" hidden data-menu-panel
+       class="absolute right-0 z-30 mt-2 w-60 rounded-xl border border-hairline bg-canvas p-1.5 shadow-lg">
+    <div class="px-3 py-2">
+      <p class="truncate text-sm font-semibold">Trần Thị Bình</p>
+      <p class="truncate text-xs text-ink-muted-48">binh.tran@abc-soft.vn</p>
+    </div>
+    <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+                      <a role="menuitem" href="../../account/password"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg><span class="flex-1">Đổi mật khẩu</span>
+              </a>
+        <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+    <form action="../../login" method="post">
+      <button type="submit" role="menuitem"
+              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 focus:bg-red-50 focus:outline-none">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></svg>Đăng xuất
+      </button>
+    </form>
+  </div>
+</div>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="min-w-0">
+                          <a href="../../hr/applications" class="mb-2 inline-flex items-center gap-1 text-sm text-ink-muted-48 hover:text-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Hồ sơ ứng tuyển</a>
+                        <h1 class="font-display text-2xl font-semibold tracking-tight">Lý Quốc Khánh</h1>
+            <p class="mt-1 text-sm text-ink-muted-48">Ứng tuyển Lập trình viên PHP (Laravel) · Nộp ngày 24/11/2026</p>          </div>
+          <div class="flex flex-wrap gap-2"><a href="../../hr/interviews/create" class="btn btn-primary"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM16 3v4M8 3v4M4 10h16"/></svg>Lên lịch phỏng vấn</a></div>        </div>
+        <div data-flash role="status"
+     class="mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm border-emerald-200 bg-emerald-50 text-emerald-800">
+  <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>  <p class="flex-1">Đã cập nhật trạng thái sang &quot;Mời phỏng vấn&quot; và gửi thông báo cho ứng viên.</p>
+  <button type="button" data-dismiss aria-label="Đóng thông báo" class="-m-1 rounded-md p-1 opacity-70 hover:opacity-100">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>  </button>
+</div>
+<div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+  <div class="space-y-6">
+    <section class="card p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 font-display text-lg font-semibold text-primary">LK</span>
+        <div class="flex-1">
+          <p class="font-semibold">Lý Quốc Khánh <span class="ml-1 align-middle"><span class="badge bg-violet-50 text-violet-700 ring-violet-200">Mời phỏng vấn</span></span></p>
+          <p class="text-sm text-ink-muted-80">Backend Developer · 3 năm kinh nghiệm</p>
+        </div>
+      </div>
+      <dl class="mt-5 grid gap-4 border-t border-divider-soft pt-5 text-sm sm:grid-cols-2">
+        <div><dt class="text-xs text-ink-muted-48">Email</dt><dd>khanh.ly@example.com</dd></div>
+        <div><dt class="text-xs text-ink-muted-48">Điện thoại</dt><dd>0907 654 321</dd></div>
+        <div><dt class="text-xs text-ink-muted-48">Ngày sinh</dt><dd>08/03/1999</dd></div>
+        <div><dt class="text-xs text-ink-muted-48">Địa chỉ</dt><dd>Bình Thạnh, TP. Hồ Chí Minh</dd></div>
+      </dl>
+    </section>
+
+    <section class="card p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="font-semibold">CV đã nộp</h2>
+        <a href="../../hr/applications/detail" class="btn btn-secondary btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Tải xuống</a>
+      </div>
+      <!-- Khung xem trước CV (PDF) — khi có backend sẽ nhúng tệp qua route có kiểm tra quyền -->
+      <div class="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-hairline bg-surface-pearl text-ink-muted-48">
+        <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg>        <p class="mt-2 text-sm">cv-ly-quoc-khanh.pdf · 280 KB</p>
+      </div>
+      <h3 class="mb-2 mt-6 text-sm font-medium">Thư giới thiệu</h3>
+      <p class="text-sm leading-relaxed text-ink-muted-80">Tôi đã làm việc 3 năm với Laravel, từng xây dựng hệ thống quản lý kho cho chuỗi bán lẻ 50 cửa hàng...</p>
+    </section>
+
+    <section class="card p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="font-semibold">Lịch phỏng vấn</h2>
+        <a href="../../hr/interviews/create" class="text-sm text-primary hover:underline">+ Thêm vòng</a>
+      </div>
+      <div class="flex flex-col gap-3 rounded-xl border border-hairline p-4 sm:flex-row sm:items-center">
+        <div class="flex-1">
+          <p class="text-sm font-semibold">Vòng 1 · 10:00, 27/11/2026 · 60 phút</p>
+          <p class="text-xs text-ink-muted-48">Trực tuyến · meet.example.com/abc-khanh</p>
+        </div>
+        <span class="badge bg-sky-50 text-sky-700 ring-sky-200">Đã lên lịch</span>        <div class="flex gap-1">
+          <a href="../../hr/interviews/create" class="btn btn-ghost btn-sm">Sửa / Kết quả</a>
+          <button type="button" data-dialog-open="cancel-interview" class="btn btn-ghost-danger btn-sm">Hủy</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="space-y-6">
+    <form action="../../hr/applications/detail" method="post" class="card space-y-4 p-6">
+      <h2 class="font-semibold">Cập nhật trạng thái</h2>
+      <div>
+        <label for="status" class="form-label">Trạng thái mới</label>
+        <select id="status" name="status" class="form-input">
+          <option value="reviewing">Đang xem xét</option>
+          <option value="interview" selected>Mời phỏng vấn</option>
+          <option value="passed">Đạt</option>
+          <option value="rejected">Không đạt</option>
+        </select>
+      </div>
+      <div>
+        <label for="note" class="form-label">Ghi chú nội bộ</label>
+        <textarea id="note" name="note" maxlength="500" rows="3" class="form-textarea min-h-20" placeholder="Nhận xét, lý do..."></textarea>
+        <p class="form-hint">Ứng viên sẽ nhận thông báo khi trạng thái thay đổi; ghi chú không hiển thị với ứng viên.</p>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Lưu trạng thái</button>
+    </form>
+
+    <section class="card p-6">
+      <h2 class="mb-4 font-semibold">Lịch sử xét duyệt</h2>
+      <ol class="relative space-y-5 border-l border-hairline pl-6">
+                  <li class="relative">
+            <span class="absolute -left-[31px] top-0.5 h-3.5 w-3.5 rounded-full border-2 border-canvas bg-primary"></span>
+            <div class="flex flex-wrap items-center gap-1 text-xs">
+              <span class="badge bg-sky-50 text-sky-700 ring-sky-200">Đang xem xét</span><span class="text-ink-muted-48" aria-label="chuyển sang">→</span><span class="badge bg-violet-50 text-violet-700 ring-violet-200">Mời phỏng vấn</span>            </div>
+            <p class="mt-1 text-sm">CV tốt, kinh nghiệm Laravel phù hợp.</p>            <p class="mt-0.5 text-xs text-ink-muted-48">Trần Thị Bình · 25/11/2026 09:15</p>
+          </li>
+                  <li class="relative">
+            <span class="absolute -left-[31px] top-0.5 h-3.5 w-3.5 rounded-full border-2 border-canvas bg-hairline"></span>
+            <div class="flex flex-wrap items-center gap-1 text-xs">
+              <span class="badge bg-amber-50 text-amber-700 ring-amber-200">Chờ xét duyệt</span><span class="text-ink-muted-48" aria-label="chuyển sang">→</span><span class="badge bg-sky-50 text-sky-700 ring-sky-200">Đang xem xét</span>            </div>
+                        <p class="mt-0.5 text-xs text-ink-muted-48">Trần Thị Bình · 24/11/2026 16:40</p>
+          </li>
+                  <li class="relative">
+            <span class="absolute -left-[31px] top-0.5 h-3.5 w-3.5 rounded-full border-2 border-canvas bg-hairline"></span>
+            <div class="flex flex-wrap items-center gap-1 text-xs">
+              <span class="badge bg-amber-50 text-amber-700 ring-amber-200">Chờ xét duyệt</span>            </div>
+            <p class="mt-1 text-sm">Nộp hồ sơ</p>            <p class="mt-0.5 text-xs text-ink-muted-48">Ứng viên · 24/11/2026 10:02</p>
+          </li>
+              </ol>
+    </section>
+  </aside>
+</div>
+<dialog id="cancel-interview" class="modal" aria-labelledby="cancel-interview-title">
+  <form action="../../hr/applications/detail" method="post" class="p-6">
+    <h2 id="cancel-interview-title" class="font-display text-lg font-semibold">Hủy lịch phỏng vấn?</h2>
+    <p class="mt-2 text-sm text-ink-muted-80">Ứng viên sẽ nhận thông báo lịch phỏng vấn đã bị hủy.</p>
+          <label for="cancel-interview-note" class="form-label mt-4">Ghi chú (không bắt buộc)</label>
+      <textarea id="cancel-interview-note" name="note" maxlength="500" class="form-textarea min-h-20"></textarea>
+        <div class="mt-6 flex justify-end gap-2">
+      <button type="button" data-dialog-close class="btn btn-secondary">Hủy bỏ</button>
+      <button type="submit" class="btn btn-danger">Hủy lịch</button>
+    </div>
+  </form>
+</dialog>
+      </main>
+    </div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

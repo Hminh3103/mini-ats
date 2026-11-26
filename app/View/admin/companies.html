@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý công ty - Mini ATS</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="min-h-screen bg-canvas-parchment">
+  <div class="flex min-h-screen">
+    <!-- Thanh bên: ẩn trên màn hình nhỏ, mở bằng nút menu (app.js) -->
+    <aside id="sidebar" data-sidebar
+           class="fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-hairline bg-canvas lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <div class="flex h-16 items-center justify-between border-b border-hairline px-5">
+        <a href="../"><img src="../assets/images/Logo-ATS.png" alt="Mini ATS - Về trang chủ" class="h-8 w-auto"></a>
+        <button type="button" data-sidebar-close aria-label="Đóng menu" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="px-5 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted-48">Quản trị viên</p>
+      <nav aria-label="Menu quản lý" class="flex-1 space-y-1 overflow-y-auto px-3">
+                  <a href="../admin/dashboard" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="flex-1">Tổng quan</span>
+                      </a>
+                  <a href="../admin/users" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="flex-1">Tài khoản</span>
+                      </a>
+                  <a href="../admin/companies" class="nav-link" aria-current="page">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></svg><span class="flex-1">Công ty</span>
+                          <span class="rounded-full px-1.5 text-[10px] font-semibold text-white bg-amber-500">2</span>
+                      </a>
+                  <a href="../admin/jobs" class="nav-link" >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="flex-1">Tin tuyển dụng</span>
+                      </a>
+              </nav>
+      <div class="border-t border-hairline p-3">
+        <a href="../account/password" class="nav-link"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg>Đổi mật khẩu</a>
+      </div>
+    </aside>
+    <div data-sidebar-backdrop hidden class="fixed inset-0 z-30 bg-black/30 lg:hidden"></div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-hairline bg-canvas/90 px-4 backdrop-blur sm:px-6">
+        <button type="button" data-sidebar-open aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false" class="btn btn-ghost btn-sm lg:hidden"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <p class="hidden truncate text-sm text-ink-muted-48 sm:block">
+          Mini ATS — Khu vực quản trị        </p>
+        <div class="ml-auto flex items-center gap-2">
+                    <div class="relative" data-menu>
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
+          aria-label="Mở menu tài khoản"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus">
+    AD  </button>
+  <div id="user-menu" role="menu" hidden data-menu-panel
+       class="absolute right-0 z-30 mt-2 w-60 rounded-xl border border-hairline bg-canvas p-1.5 shadow-lg">
+    <div class="px-3 py-2">
+      <p class="truncate text-sm font-semibold">Quản trị hệ thống</p>
+      <p class="truncate text-xs text-ink-muted-48">admin@mini-ats.vn</p>
+    </div>
+    <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+                      <a role="menuitem" href="../account/password"          class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none text-ink-muted-80 hover:text-ink">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v4h3v-2h2v2h3.1A4 4 0 0 1 15 7zM16 10h.01"/></svg><span class="flex-1">Đổi mật khẩu</span>
+              </a>
+        <div class="my-1 h-px bg-divider-soft" role="separator"></div>
+    <form action="../login" method="post">
+      <button type="submit" role="menuitem"
+              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 focus:bg-red-50 focus:outline-none">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></svg>Đăng xuất
+      </button>
+    </form>
+  </div>
+</div>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="min-w-0">
+                        <h1 class="font-display text-2xl font-semibold tracking-tight">Quản lý công ty</h1>
+            <p class="mt-1 text-sm text-ink-muted-48">Xác minh công ty mới đăng ký và tạm ngưng công ty vi phạm.</p>          </div>
+                  </div>
+        <div data-flash role="status"
+     class="mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm border-emerald-200 bg-emerald-50 text-emerald-800">
+  <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>  <p class="flex-1">Đã xác minh Công ty TNHH Phần mềm ABC. Tài khoản công ty có thể bắt đầu hoạt động.</p>
+  <button type="button" data-dismiss aria-label="Đóng thông báo" class="-m-1 rounded-md p-1 opacity-70 hover:opacity-100">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>  </button>
+</div>
+<nav aria-label="Lọc theo trạng thái" class="mb-4 overflow-x-auto">
+  <ul class="flex gap-2 text-sm">
+          <li><a href="../admin/companies" aria-current="page"             class="block whitespace-nowrap rounded-full border px-3 py-1.5 border-primary bg-primary text-white">Tất cả (48)</a></li>
+          <li><a href="../admin/companies?status=pending"              class="block whitespace-nowrap rounded-full border px-3 py-1.5 border-hairline bg-canvas text-ink-muted-80 hover:border-primary/40">Chờ xác minh (2)</a></li>
+          <li><a href="../admin/companies?status=active"              class="block whitespace-nowrap rounded-full border px-3 py-1.5 border-hairline bg-canvas text-ink-muted-80 hover:border-primary/40">Hoạt động (45)</a></li>
+          <li><a href="../admin/companies?status=suspended"              class="block whitespace-nowrap rounded-full border px-3 py-1.5 border-hairline bg-canvas text-ink-muted-80 hover:border-primary/40">Tạm ngưng (1)</a></li>
+      </ul>
+</nav>
+
+<div class="card overflow-x-auto">
+  <table class="data-table min-w-[900px]">
+    <thead><tr><th scope="col">Công ty</th><th scope="col">Lĩnh vực</th><th scope="col" class="text-right">HR</th><th scope="col" class="text-right">Tin</th><th scope="col">Đăng ký</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Thao tác</th></tr></thead>
+    <tbody>
+              <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-pearl font-semibold text-primary ring-1 ring-divider-soft">G</span>
+              <div><a href="../companies/detail" class="font-medium hover:text-primary">Công ty CP Công nghệ Gia Phát</a><p class="text-xs text-ink-muted-48">contact@giaphat.vn</p></div>
+            </div>
+          </td>
+          <td class="text-ink-muted-80">Công nghệ thông tin</td>
+          <td class="text-right">0</td>
+          <td class="text-right">0</td>
+          <td class="whitespace-nowrap text-ink-muted-80">26/11/2026</td>
+          <td><span class="badge bg-amber-50 text-amber-700 ring-amber-200">Chờ xác minh</span></td>
+          <td class="text-right">
+            <div class="flex justify-end gap-1">
+                              <form action="../admin/companies" method="post" class="inline"><button type="submit" class="btn btn-primary btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Xác minh</button></form>
+                <button type="button" data-dialog-open="reject-company" class="btn btn-ghost-danger btn-sm">Từ chối</button>
+                          </div>
+          </td>
+        </tr>
+              <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-pearl font-semibold text-primary ring-1 ring-divider-soft">H</span>
+              <div><a href="../companies/detail" class="font-medium hover:text-primary">Công ty TNHH Hoàng Hà Logistics</a><p class="text-xs text-ink-muted-48">hr@hoangha.vn</p></div>
+            </div>
+          </td>
+          <td class="text-ink-muted-80">Vận tải</td>
+          <td class="text-right">0</td>
+          <td class="text-right">0</td>
+          <td class="whitespace-nowrap text-ink-muted-80">25/11/2026</td>
+          <td><span class="badge bg-amber-50 text-amber-700 ring-amber-200">Chờ xác minh</span></td>
+          <td class="text-right">
+            <div class="flex justify-end gap-1">
+                              <form action="../admin/companies" method="post" class="inline"><button type="submit" class="btn btn-primary btn-sm"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Xác minh</button></form>
+                <button type="button" data-dialog-open="reject-company" class="btn btn-ghost-danger btn-sm">Từ chối</button>
+                          </div>
+          </td>
+        </tr>
+              <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-pearl font-semibold text-primary ring-1 ring-divider-soft">A</span>
+              <div><a href="../companies/detail" class="font-medium hover:text-primary">Công ty TNHH Phần mềm ABC</a><p class="text-xs text-ink-muted-48">admin@abc-soft.vn</p></div>
+            </div>
+          </td>
+          <td class="text-ink-muted-80">Công nghệ thông tin</td>
+          <td class="text-right">4</td>
+          <td class="text-right">6</td>
+          <td class="whitespace-nowrap text-ink-muted-80">12/09/2026</td>
+          <td><span class="badge bg-emerald-50 text-emerald-700 ring-emerald-200">Hoạt động</span></td>
+          <td class="text-right">
+            <div class="flex justify-end gap-1">
+                              <button type="button" data-dialog-open="suspend-company" class="btn btn-ghost-danger btn-sm">Tạm ngưng</button>
+                          </div>
+          </td>
+        </tr>
+              <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-pearl font-semibold text-primary ring-1 ring-divider-soft">F</span>
+              <div><a href="../companies/detail" class="font-medium hover:text-primary">Công ty CP Giải pháp Fintech</a><p class="text-xs text-ink-muted-48">jobs@fintech.vn</p></div>
+            </div>
+          </td>
+          <td class="text-ink-muted-80">Tài chính - Ngân hàng</td>
+          <td class="text-right">3</td>
+          <td class="text-right">5</td>
+          <td class="whitespace-nowrap text-ink-muted-80">01/09/2026</td>
+          <td><span class="badge bg-emerald-50 text-emerald-700 ring-emerald-200">Hoạt động</span></td>
+          <td class="text-right">
+            <div class="flex justify-end gap-1">
+                              <button type="button" data-dialog-open="suspend-company" class="btn btn-ghost-danger btn-sm">Tạm ngưng</button>
+                          </div>
+          </td>
+        </tr>
+              <tr>
+          <td>
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-pearl font-semibold text-primary ring-1 ring-divider-soft">K</span>
+              <div><a href="../companies/detail" class="font-medium hover:text-primary">Công ty TNHH Khải Hoàn</a><p class="text-xs text-ink-muted-48">info@khaihoan.vn</p></div>
+            </div>
+          </td>
+          <td class="text-ink-muted-80">Thương mại</td>
+          <td class="text-right">1</td>
+          <td class="text-right">0</td>
+          <td class="whitespace-nowrap text-ink-muted-80">20/08/2026</td>
+          <td><span class="badge bg-red-50 text-red-700 ring-red-200">Tạm ngưng</span></td>
+          <td class="text-right">
+            <div class="flex justify-end gap-1">
+                              <form action="../admin/companies" method="post" class="inline"><button type="submit" class="btn btn-ghost btn-sm">Kích hoạt lại</button></form>
+                          </div>
+          </td>
+        </tr>
+          </tbody>
+  </table>
+</div>
+<dialog id="suspend-company" class="modal" aria-labelledby="suspend-company-title">
+  <form action="../admin/companies" method="post" class="p-6">
+    <h2 id="suspend-company-title" class="font-display text-lg font-semibold">Tạm ngưng công ty?</h2>
+    <p class="mt-2 text-sm text-ink-muted-80">Tài khoản công ty và toàn bộ HR trực thuộc sẽ không thể đăng nhập; các tin tuyển dụng bị ẩn khỏi trang công khai.</p>
+          <label for="suspend-company-note" class="form-label mt-4">Ghi chú (không bắt buộc)</label>
+      <textarea id="suspend-company-note" name="note" maxlength="500" class="form-textarea min-h-20"></textarea>
+        <div class="mt-6 flex justify-end gap-2">
+      <button type="button" data-dialog-close class="btn btn-secondary">Hủy bỏ</button>
+      <button type="submit" class="btn btn-danger">Tạm ngưng</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="reject-company" class="modal" aria-labelledby="reject-company-title">
+  <form action="../admin/companies" method="post" class="p-6">
+    <h2 id="reject-company-title" class="font-display text-lg font-semibold">Từ chối đăng ký?</h2>
+    <p class="mt-2 text-sm text-ink-muted-80">Công ty sẽ nhận email thông báo kèm lý do từ chối.</p>
+          <label for="reject-company-note" class="form-label mt-4">Ghi chú (không bắt buộc)</label>
+      <textarea id="reject-company-note" name="note" maxlength="500" class="form-textarea min-h-20"></textarea>
+        <div class="mt-6 flex justify-end gap-2">
+      <button type="button" data-dialog-close class="btn btn-secondary">Hủy bỏ</button>
+      <button type="submit" class="btn btn-danger">Từ chối</button>
+    </div>
+  </form>
+</dialog>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

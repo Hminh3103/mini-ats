@@ -75,3 +75,82 @@ document.querySelectorAll('[data-password-strength]').forEach(function (input) {
     if (label) label.textContent = s ? 'Độ mạnh: ' + names[s] : '';
   });
 });
+
+// Menu tài khoản: mở/đóng bằng click, đóng khi bấm ra ngoài hoặc nhấn Esc.
+document.querySelectorAll('[data-menu]').forEach(function (menu) {
+  var button = menu.querySelector('[data-menu-button]');
+  var panel = menu.querySelector('[data-menu-panel]');
+  if (!button || !panel) return;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      var first = panel.querySelector('[role="menuitem"]');
+      if (first) first.focus();
+    }
+  }
+
+  button.addEventListener('click', function () { setOpen(panel.hidden); });
+  document.addEventListener('click', function (event) {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  menu.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+});
+
+// Thanh bên trang quản lý trên màn hình nhỏ.
+(function () {
+  var sidebar = document.querySelector('[data-sidebar]');
+  var backdrop = document.querySelector('[data-sidebar-backdrop]');
+  var openButton = document.querySelector('[data-sidebar-open]');
+  if (!sidebar || !openButton) return;
+
+  function setOpen(open) {
+    sidebar.classList.toggle('hidden', !open);
+    sidebar.classList.toggle('flex', open);
+    if (backdrop) backdrop.hidden = !open;
+    openButton.setAttribute('aria-expanded', String(open));
+  }
+
+  openButton.addEventListener('click', function () { setOpen(true); });
+  document.querySelectorAll('[data-sidebar-close]').forEach(function (el) {
+    el.addEventListener('click', function () { setOpen(false); });
+  });
+  if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
+})();
+
+// Đóng Flash Message.
+document.querySelectorAll('[data-dismiss]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var flash = button.closest('[data-flash]');
+    if (flash) flash.remove();
+  });
+});
+
+// Hộp thoại xác nhận dùng thẻ <dialog>.
+document.querySelectorAll('[data-dialog-open]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var dialog = document.getElementById(button.dataset.dialogOpen);
+    if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+  });
+});
+document.querySelectorAll('[data-dialog-close]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var dialog = button.closest('dialog');
+    if (dialog) dialog.close();
+  });
+});
+
+// Hiển thị tên tệp đã chọn trong ô tải CV / logo.
+document.querySelectorAll('[data-file-input]').forEach(function (input) {
+  var target = document.getElementById(input.dataset.fileInput);
+  if (!target) return;
+  input.addEventListener('change', function () {
+    target.textContent = input.files.length ? input.files[0].name : target.dataset.empty;
+  });
+});

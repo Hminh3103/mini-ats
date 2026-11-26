@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini ATS</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="flex min-h-screen flex-col bg-canvas-parchment">
+
+  <!-- ===================== HEADER: logo | menu | nút đăng nhập ===================== -->
+  <header class="sticky top-0 z-20 border-b border-hairline bg-canvas/90 backdrop-blur">
+    <div class="mx-auto grid h-16 max-w-6xl grid-cols-3 items-center px-4">
+      <div class="flex items-center">
+        <a href="./" class="flex items-center">
+          <img src="assets/images/Logo-ATS.png" alt="Mini ATS" class="h-9 w-auto">
+        </a>
+      </div>
+
+      <nav class="flex justify-center" aria-label="Điều hướng chính">
+        <ul class="flex items-center gap-6 text-sm">
+          <li><a href="./" aria-current="page" class="font-semibold text-primary">Trang chủ</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex justify-end">
+        <a href="login"
+           class="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-primary-focus">
+          Đăng nhập
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== BỘ LỌC ===================== -->
+  <section class="border-b border-hairline bg-canvas">
+    <div class="mx-auto max-w-6xl px-4 py-6">
+      <h1 class="mb-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        Tìm công việc phù hợp với bạn
+      </h1>
+
+      <form action="./" method="get" class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto] gap-2 sm:gap-3">
+        <label class="sr-only" for="category">Ngành nghề</label>
+        <select id="category" name="category" class="h-11 w-full rounded-xl border border-hairline bg-canvas px-3 text-sm focus:border-primary-focus focus:outline-none focus:ring-2 focus:ring-primary-focus/30">
+          <option value="">Tất cả ngành nghề</option>
+          <option value="1">Công nghệ thông tin</option>
+          <option value="2">Kinh doanh / Bán hàng</option>
+          <option value="3">Marketing</option>
+          <option value="4">Kế toán / Tài chính</option>
+          <option value="5">Nhân sự / Hành chính</option>
+          <option value="6">Thiết kế</option>
+          <option value="7">Chăm sóc khách hàng</option>
+          <option value="8">Khác</option>
+        </select>
+
+        <label class="sr-only" for="location">Địa điểm làm việc</label>
+        <select id="location" name="location" class="h-11 w-full rounded-xl border border-hairline bg-canvas px-3 text-sm focus:border-primary-focus focus:outline-none focus:ring-2 focus:ring-primary-focus/30">
+          <option value="">Tất cả địa điểm</option>
+          <option>Hà Nội</option>
+          <option>TP. Hồ Chí Minh</option>
+          <option>Đà Nẵng</option>
+          <option>Cần Thơ</option>
+        </select>
+
+        <label class="sr-only" for="keyword">Từ khóa</label>
+        <input id="keyword" name="q" type="search" maxlength="100" placeholder="Vị trí, tên công ty..."
+               class="h-11 w-full rounded-xl border border-hairline bg-canvas px-3 text-sm focus:border-primary-focus focus:outline-none focus:ring-2 focus:ring-primary-focus/30 placeholder:text-ink-muted-48">
+
+        <button type="submit"
+                class="h-11 rounded-xl bg-primary px-6 text-sm font-medium text-white transition hover:bg-primary-focus">
+          Tìm kiếm
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== DANH SÁCH VIỆC LÀM (dữ liệu mẫu) ===================== -->
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+    <div class="mb-4 flex items-baseline justify-between gap-4">
+      <h2 class="font-display text-xl font-semibold">Việc làm mới nhất</h2>
+      <p class="text-sm text-ink-muted-48">Hiển thị 1–6 trong 24 việc làm</p>
+    </div>
+
+    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            A
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Lập trình viên PHP (Laravel)</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Công ty TNHH Phần mềm ABC</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">15 - 25 triệu</span>
+          <span class="truncate text-ink-muted-48">TP. Hồ Chí Minh</span>
+        </div>
+      </li>
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            B
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Nhân viên Kinh doanh B2B</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Công ty CP Thương mại Bình Minh</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">10 - 18 triệu</span>
+          <span class="truncate text-ink-muted-48">Hà Nội</span>
+        </div>
+      </li>
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            C
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Chuyên viên Marketing Online</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Công ty Truyền thông Cánh Diều</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">12 - 20 triệu</span>
+          <span class="truncate text-ink-muted-48">Đà Nẵng</span>
+        </div>
+      </li>
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            Đ
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Kế toán tổng hợp</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Công ty TNHH Dịch vụ Đông Á</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">Thỏa thuận</span>
+          <span class="truncate text-ink-muted-48">TP. Hồ Chí Minh</span>
+        </div>
+      </li>
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            E
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Thiết kế UI/UX</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Studio Sáng Tạo Eco</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">18 - 30 triệu</span>
+          <span class="truncate text-ink-muted-48">Hà Nội</span>
+        </div>
+      </li>
+      <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
+        <div class="flex items-start gap-4">
+          <div aria-hidden="true"
+               class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary">
+            F
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="line-clamp-2 font-semibold leading-snug">
+              <a href="jobs/detail" class="hover:text-primary">Nhân viên Chăm sóc khách hàng</a>
+            </h3>
+            <p class="mt-1 truncate text-sm text-ink-muted-48">Công ty CP Giải pháp Fintech</p>
+          </div>
+          <button type="button" aria-label="Lưu tin tuyển dụng" aria-pressed="false"
+                  class="js-save-job shrink-0 rounded-full p-2 text-ink-muted-48 transition hover:bg-canvas-parchment hover:text-primary aria-pressed:text-primary">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-divider-soft pt-3 text-sm">
+          <span class="font-semibold text-primary">8 - 12 triệu</span>
+          <span class="truncate text-ink-muted-48">Cần Thơ</span>
+        </div>
+      </li>
+    </ul>
+
+    <!-- ===================== PHÂN TRANG ===================== -->
+    <nav aria-label="Phân trang" class="mx-auto mt-8 flex w-full justify-center">
+      <ul class="flex flex-wrap items-center gap-1">
+        <li>
+          <span aria-disabled="true" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus cursor-not-allowed text-body-muted">
+            <span aria-hidden="true">&lsaquo;</span><span>Trước</span>
+          </span>
+        </li>
+        <li><a href="#" aria-current="page" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus border border-hairline bg-canvas font-semibold text-primary">1</a></li>
+        <li><a href="#" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus text-ink hover:bg-canvas">2</a></li>
+        <li><a href="#" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus text-ink hover:bg-canvas">3</a></li>
+        <li><a href="#" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus text-ink hover:bg-canvas">4</a></li>
+        <li>
+          <a href="#" rel="next" aria-label="Đến trang sau" class="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus text-ink hover:bg-canvas">
+            <span>Sau</span><span aria-hidden="true">&rsaquo;</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-surface-tile-1 text-body-muted">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-semibold text-white">Mini ATS</p>
+        <p class="mt-2 text-sm leading-relaxed">Nền tảng kết nối ứng viên và nhà tuyển dụng.</p>
+      </div>
+      <div>
+        <p class="mb-3 text-sm font-semibold text-white">Liên hệ</p>
+        <ul class="space-y-2 text-sm">
+          <li>Email: <a href="mailto:contact@example.com" class="hover:text-primary-on-dark">contact@example.com</a></li>
+          <li>Điện thoại: <a href="tel:+84000000000" class="hover:text-primary-on-dark">(+84) 000 000 000</a></li>
+          <li>Địa chỉ: 123 Đường ABC, Quận 1, TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+      <div>
+        <p class="mb-3 text-sm font-semibold text-white">Liên kết</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="./" class="hover:text-primary-on-dark">Trang chủ</a></li>
+          <li><a href="login" class="hover:text-primary-on-dark">Đăng nhập</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-ink-muted-48">
+        &copy; 2026 Mini ATS. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
