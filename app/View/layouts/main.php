@@ -48,10 +48,6 @@ $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài kh
 
       <nav aria-label="Điều hướng chính" class="min-w-0 flex-1 overflow-x-auto">
         <ul class="flex items-center gap-1 text-sm md:justify-center">
-          <li>
-            <a href="<?= e(url('/')) ?>" <?= $isActive('/') ? 'aria-current="page"' : '' ?>
-               class="block whitespace-nowrap rounded-full px-3 py-1.5 transition <?= $isActive('/') ? 'font-semibold text-primary' : 'text-ink-muted-80 hover:text-ink' ?>">Việc làm</a>
-          </li>
           <?php if ($role === 'candidate'): ?>
             <?php foreach ([['/candidate/applications', 'Hồ sơ ứng tuyển'], ['/candidate/saved-jobs', 'Việc đã lưu']] as [$href, $label]): ?>
               <li class="hidden sm:block">
