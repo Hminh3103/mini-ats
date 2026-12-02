@@ -1,11 +1,51 @@
-// Bật/tắt trạng thái "Lưu tin" trên giao diện (chưa gọi server).
-document.querySelectorAll('.js-save-job').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var saved = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!saved));
-    button.setAttribute('aria-label', saved ? 'Lưu tin tuyển dụng' : 'Bỏ lưu tin tuyển dụng');
+// Lưu/bỏ lưu tin: gửi form bằng fetch để không tải lại trang; lỗi mạng thì gửi form như bình thường.
+document.querySelectorAll('.js-save-form').forEach(function (form) {
+  var button = form.querySelector('button[aria-pressed]');
+  var actionInput = form.querySelector('input[name="action"]');
+  if (!button || !actionInput || !window.fetch) return;
+
+  function render(saved) {
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', saved ? button.dataset.labelUnsave : button.dataset.labelSave);
+    actionInput.value = saved ? 'unsave' : 'save';
     var path = button.querySelector('path');
-    if (path) path.setAttribute('fill', saved ? 'none' : 'currentColor');
+    if (path) path.closest('svg').setAttribute('fill', saved ? 'currentColor' : 'none');
+    var text = button.querySelector('[data-save-text]');
+    if (text) text.textContent = saved ? 'Đã lưu' : 'Lưu tin';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+    }).then(function (result) {
+      if (result.ok) {
+        render(result.data.saved);
+      } else if (result.data && result.data.login) {
+        window.location.href = result.data.login;
+      } else {
+        window.alert((result.data && result.data.message) || 'Không thể lưu tin, vui lòng thử lại.');
+      }
+    }).catch(function () {
+      form.submit();
+    }).finally(function () {
+      button.disabled = false;
+    });
+  });
+});
+
+// Chặn bấm gửi hai lần (vd: nút "Gửi hồ sơ ứng tuyển").
+document.querySelectorAll('[data-submit-once]').forEach(function (button) {
+  if (!button.form) return;
+  button.form.addEventListener('submit', function () {
+    window.setTimeout(function () { button.disabled = true; }, 0);
   });
 });
 
@@ -146,11 +186,24 @@ document.querySelectorAll('[data-dialog-close]').forEach(function (button) {
   });
 });
 
-// Hiển thị tên tệp đã chọn trong ô tải CV / logo.
+// Mở sẵn hộp thoại có lỗi validate sau khi server trả về (vd: sửa CV chưa hợp lệ).
+document.querySelectorAll('dialog[data-open-on-load]').forEach(function (dialog) {
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+});
+
+// Hiển thị tên tệp đã chọn trong ô tải CV / logo; báo sớm nếu tệp vượt dung lượng (server vẫn kiểm tra lại).
 document.querySelectorAll('[data-file-input]').forEach(function (input) {
   var target = document.getElementById(input.dataset.fileInput);
   if (!target) return;
   input.addEventListener('change', function () {
-    target.textContent = input.files.length ? input.files[0].name : target.dataset.empty;
+    var file = input.files.length ? input.files[0] : null;
+    var max = parseInt(input.dataset.maxBytes || '0', 10);
+    if (file && max && file.size > max) {
+      input.setCustomValidity('Tệp vượt quá dung lượng cho phép (' + Math.round(max / 1048576) + ' MB).');
+      input.reportValidity();
+    } else {
+      input.setCustomValidity('');
+    }
+    target.textContent = file ? file.name : target.dataset.empty;
   });
 });

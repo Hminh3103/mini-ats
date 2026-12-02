@@ -15,7 +15,7 @@ thiết kế; muốn đổi điểm nào thì sửa `database/schema.sql` tươn
 | 3 | HR xem hồ sơ toàn công ty hay chỉ tin mình phụ trách? | Toàn bộ hồ sơ thuộc tin của công ty mình. | Lọc theo `jobs.company_id`; không cần bảng phân công |
 | 4 | Một ứng viên nhiều CV? | Nhiều CV, một CV mặc định; khi nộp được chọn CV. | `cvs`, `cvs.is_default` (UNIQUE theo ứng viên) |
 | 5 | Nộp lại sau khi rút? | Không. Mỗi ứng viên chỉ có một hồ sơ cho mỗi tin. | `UNIQUE (job_id, candidate_id)` |
-| 6 | Trạng thái nào cho rút? | `pending`, `reviewing` (quy tắc ở Service). | `applications.status`, `withdrawn_at` |
+| 6 | Trạng thái nào cho rút? | `pending`, `reviewing`, `interview` (chưa có kết quả cuối; quy tắc ở `ApplicationService::WITHDRAWABLE`). Rút khi đang mời phỏng vấn thì lịch còn hẹn bị hủy. | `applications.status`, `withdrawn_at`, `interviews.status` |
 | 7 | Nhiều vòng phỏng vấn? | Có. | `interviews.round_no` |
 | 8 | Thông báo qua email? | Chỉ thông báo trong website. | `notifications` |
 | 9 | Quên mật khẩu? | Token ngẫu nhiên, lưu dạng băm, có hạn, dùng một lần. | `password_reset_tokens` |
@@ -278,7 +278,7 @@ Index `(user_id, read_at, created_at)` cho danh sách và đếm số chưa đ�
 - Chỉ ứng tuyển vào tin hiển thị (`open` và còn hạn) của công ty `active`.
 - `applications.cv_id` phải là CV của chính ứng viên đó.
 - Khi nộp: sao chép tệp CV sang thư mục riêng của hồ sơ và ghi `cv_file_path`.
-- Rút hồ sơ chỉ khi trạng thái là `pending` hoặc `reviewing`.
+- Rút hồ sơ chỉ khi trạng thái là `pending`, `reviewing` hoặc `interview`; lịch phỏng vấn `scheduled` của hồ sơ chuyển sang `cancelled`.
 - Mỗi lần đổi trạng thái hồ sơ: cập nhật `status_changed_at`, ghi một dòng
   `application_status_histories` và tạo `notifications`, **trong cùng một transaction**.
 - Token đặt lại mật khẩu: tạo bằng `random_bytes()`, chỉ lưu SHA-256, kiểm tra
