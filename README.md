@@ -49,22 +49,51 @@ Quy tắc phân lớp:
    cp .env.example .env
    ```
    Chỉnh `DB_*` cho đúng máy.
-3. Tạo database:
+3. Tạo database, rồi (tùy chọn) nạp dữ liệu demo cho môi trường phát triển:
    ```bash
    mysql -u root -p < database/schema.sql
+   mysql -u root -p mini_ats < database/seeds/demo.sql
    ```
-   Thiết kế chi tiết các bảng: `docs/database-design.md`.
+   Thiết kế chi tiết các bảng: `docs/database-design.md`. Dữ liệu demo tạo 3 công ty đã duyệt, 1 công ty chờ duyệt, 17 tin tuyển dụng (gồm cả tin đã đóng, hết hạn, bản nháp để kiểm tra bộ lọc hiển thị) và các tài khoản dưới đây, cùng mật khẩu `Password123`:
+
+   | Vai trò | Email |
+   |---|---|
+   | Ứng viên | `candidate@example.com`, `candidate2@example.com` |
+   | HR | `hr@abc-soft.example` (`locked.hr@abc-soft.example` bị khóa) |
+   | Tài khoản công ty | `company@abc-soft.example` (`company@canhdieu.example` đang chờ duyệt) |
+   | Admin | `admin@example.com` |
 4. Chạy thử bằng PHP built-in server:
    ```bash
    php -S localhost:8000 -t public
    ```
-   Mở http://localhost:8000 để xem tổng quan tuyển dụng. Đường dẫn `/jobs` mở danh sách và bộ lọc, còn `/jobs/create` mở biểu mẫu thêm vị trí. Mỗi tin phải thuộc một công ty có `status = 'active'` trong bảng `companies`; khi chưa có chức năng quản lý công ty, thêm thủ công, ví dụ `INSERT INTO companies (name, status) VALUES ('Công ty mẫu', 'active');`. Các mục Ứng viên, Hồ sơ & phỏng vấn, Công ty, Quản trị và Tài khoản trên thanh điều hướng là màn hình xem trước với dữ liệu minh họa.
+   Mở http://localhost:8000.
+
+## Chức năng và đường dẫn
+
+| Chức năng | Đường dẫn | Ghi chú |
+|---|---|---|
+| Tìm kiếm và lọc việc làm | `/` (hoặc `/jobs`), `/jobs/{id}` | Lọc theo từ khóa (vị trí, phòng ban, công ty), ngành nghề, địa điểm, cấp bậc, hình thức. Chỉ hiện tin `open`, chưa quá hạn, thuộc công ty `active`. |
+| Ghi nhớ bộ lọc | `/`, `/?reset=1` | Bộ lọc lưu trong PHP Session; quay lại `/` sẽ khôi phục bộ lọc cho tới khi bấm "Xóa bộ lọc". |
+| Đăng ký, đăng nhập, đăng xuất | `/register`, `/register-company`, `/login`, `POST /logout` | Công ty mới ở trạng thái chờ Admin duyệt. Sai mật khẩu 5 lần trong một phiên thì tạm khóa 5 phút. |
+| Phân quyền | mọi route | Kiểm tra vai trò ở server (`router/web.php`); tài khoản bị khóa, công ty bị tạm ngừng hoặc mật khẩu đã đổi thì phiên bị đăng xuất ngay ở request kế tiếp. |
+| Đổi mật khẩu | `/account/password` | Đăng xuất các phiên khác của tài khoản. |
+| Quên/khôi phục mật khẩu | `/forgot-password`, `/reset-password?token=…` | Token 32 byte ngẫu nhiên, DB chỉ lưu SHA-256, hiệu lực 30 phút, dùng một lần; không tiết lộ email có tồn tại. |
+| Quản lý CV | `/candidate/cvs` | Tối đa 5 CV, mỗi tệp ≤ 5 MB (PDF/DOC/DOCX, kiểm tra cả nội dung tệp); một CV mặc định; đổi tên/thay tệp, tải xuống, xóa. |
+| Ứng tuyển | `/jobs/{id}/apply`, `/candidate/applications`, `/candidate/applications/{id}` | Mỗi tin một hồ sơ; hồ sơ giữ bản sao CV lúc nộp; ghi lịch sử trạng thái và tạo thông báo cho ứng viên, tài khoản công ty, HR. |
+| Rút hồ sơ | `POST /candidate/applications/{id}/withdraw` | Chỉ khi `pending`, `reviewing`, `interview`; hủy lịch phỏng vấn còn hẹn và thông báo cho công ty. |
+| Lưu tin yêu thích | `POST /jobs/{id}/save`, `/candidate/saved-jobs` | Hoạt động cả khi tắt JavaScript; có JS thì lưu/bỏ lưu không tải lại trang. |
+| Flash Message | mọi trang | Thông báo tạm trong Session, hiển thị một lần rồi tự xóa (`app/View/partials/flash.php`). |
+
+Các màn hình của HR, tài khoản công ty, Admin và một số trang ứng viên (hồ sơ cá nhân, lịch phỏng vấn, thông báo) vẫn là bản xem trước tĩnh với dữ liệu minh họa (`App\Controller\PreviewController`), nhưng đã được bảo vệ theo vai trò.
+
+Khi `MAIL_DRIVER=log` (mặc định), email đặt lại mật khẩu được ghi vào `storage/logs/mail.log`; mở liên kết trong đó để thử luồng khôi phục mật khẩu.
 
 ### Chạy bằng XAMPP
 
 1. Bật **Apache** và **MySQL** trong XAMPP Control Panel. Nếu chưa có database `mini_ats`, nhập `database/schema.sql` qua phpMyAdmin.
 2. Với alias `/BE1` trỏ tới thư mục chứa dự án, mở http://localhost/BE1/mini-ats/public/. Nếu dùng VirtualHost riêng, đặt `DocumentRoot` vào thư mục `public/` và mở URL của VirtualHost.
 3. Apache cần bật `mod_rewrite` và cho phép các chỉ thị trong `.htaccess` (cấu hình XAMPP `AllowOverride All` đáp ứng yêu cầu này).
+4. Đặt `APP_URL` trong `.env` đúng URL đang mở (ví dụ `http://localhost/BE1/mini-ats/public`) để liên kết đặt lại mật khẩu trong email trỏ đúng chỗ. Các đường dẫn trong trang tự nhận thư mục con nên không cần cấu hình thêm.
 
 ## Giao diện với Tailwind CSS
 
@@ -84,15 +113,20 @@ Kết quả build là `public/assets/css/app.css`; layout nhúng bằng `<link r
 2. Tạo `app/Model/Candidate.php` để đọc và ghi dữ liệu ứng viên bằng PDO.
 3. Tạo `app/Service/CandidateService.php` chứa validate và nghiệp vụ.
 4. Tạo `app/Controller/CandidateController.php` với action nhận `Request $request`.
-5. Khai báo route trong `router/web.php`, ví dụ `$router->get('/candidates', 'App\Controller\CandidateController@index');`.
-6. Tạo view trong `app/View/candidates/`, dùng `<?= e($value) ?>` cho mọi dữ liệu động.
+5. Khai báo route trong `router/web.php`, ví dụ `$router->get('/candidates', [CandidateController::class, 'index'], ['auth' => ['candidate']]);`. Tùy chọn `auth` nhận `true` (mọi vai trò đã đăng nhập) hoặc danh sách vai trò; `guest => true` dành cho trang chỉ khách mới vào.
+6. Tạo view trong `app/View/candidates/`, dùng `<?= e($value) ?>` cho mọi dữ liệu động và `<?= csrf_field() ?>` trong mọi form POST (Router tự kiểm tra CSRF cho mọi request POST).
 
 ## Kiểm tra
 
-Nếu máy có tệp kiểm tra local `tests/job-validation.php`, chạy `php tests/job-validation.php` để kiểm tra dữ liệu vị trí tuyển dụng mà không cần kết nối cơ sở dữ liệu.
+Các tệp kiểm tra nằm trong `tests/` (thư mục chỉ dùng trên máy local, Git bỏ qua):
+
+```bash
+php tests/business-rules.php   # quy tắc nghiệp vụ, không cần database
+php tests/http-flows.php       # luồng HTTP end-to-end, cần server đang chạy và database DÙNG MỘT LẦN đã nạp schema + seed demo
+```
 
 ## Ghi chú
 
 - Autoload: nếu chạy `composer install` thì dùng Composer; nếu không, `core/bootstrap.php` tự nạp class theo PSR-4.
 - `APP_DEBUG=true` chỉ bật hiển thị lỗi trên môi trường dev; production đặt `false`.
-- Biểu mẫu thêm vị trí dùng mã CSRF. Dự án hiện chưa có đăng nhập hoặc tải CV.
+- Tệp CV lưu trong `storage/uploads/cvs/` (bản sao khi nộp hồ sơ ở `storage/uploads/applications/`) với tên ngẫu nhiên, ngoài document root và chỉ tải được qua route có kiểm tra chủ sở hữu.
