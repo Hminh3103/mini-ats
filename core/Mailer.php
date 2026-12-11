@@ -32,9 +32,9 @@ final class Mailer
             return;
         }
 
-        $dir = BASE_PATH . '/storage/logs';
+        $dir = (string) config('app.log_path', BASE_PATH . '/storage/logs');
         if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
-            throw new RuntimeException('Không tạo được thư mục storage/logs.');
+            throw new RuntimeException('Không tạo được thư mục log.');
         }
         $entry = sprintf(
             "==== %s ====\nFrom: %s\nTo: %s\nSubject: %s\n\n%s\n\n",
