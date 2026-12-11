@@ -22,12 +22,18 @@ final class Database
                 $config['name'],
                 $config['charset'],
             );
-            self::$pdo = new PDO($dsn, $config['user'], $config['pass'], [
+            $options = [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
                 PDO::ATTR_STRINGIFY_FETCHES => false,
-            ]);
+            ];
+            if (!empty($config['ssl_ca'])) {
+                // PHP 8.4 chuyển hằng số sang Pdo\Mysql và đánh dấu PDO::MYSQL_ATTR_SSL_CA là deprecated.
+                $sslCaAttr = defined('Pdo\Mysql::ATTR_SSL_CA') ? constant('Pdo\Mysql::ATTR_SSL_CA') : PDO::MYSQL_ATTR_SSL_CA;
+                $options[$sslCaAttr] = $config['ssl_ca'];
+            }
+            self::$pdo = new PDO($dsn, $config['user'], $config['pass'], $options);
             // Đồng bộ múi giờ của CURDATE()/NOW() với PHP để so sánh hạn nộp chính xác.
             self::$pdo->exec("SET time_zone = '" . (new \DateTimeImmutable())->format('P') . "'");
         }

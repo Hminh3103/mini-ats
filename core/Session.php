@@ -14,7 +14,9 @@ final class Session
             return;
         }
 
-        $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+        // Khi chạy sau reverse proxy/load balancer, HTTPS kết thúc ở proxy rồi chuyển HTTP vào PHP, nên phải xem thêm X-Forwarded-Proto.
+        $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
         session_name((string) config('app.session.name', 'mini_ats_session'));
         session_set_cookie_params([
             'lifetime' => 0,

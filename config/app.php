@@ -35,8 +35,12 @@ return [
         'from' => Env::get('MAIL_FROM', 'no-reply@example.com'),
     ],
 
+    // Thư mục ghi log (vd: mail.log). Trên server nên đặt ngoài thư mục mã nguồn để không bị xóa khi cập nhật code.
+    'log_path' => rtrim((string) Env::get('LOG_PATH', BASE_PATH . '/storage/logs'), '/\\'),
+
     'uploads' => [
-        'path' => BASE_PATH . '/storage/uploads',
+        // Cùng lý do như log_path: CV phải nằm ở thư mục bền vững, ngoài document root.
+        'path' => Env::get('UPLOAD_PATH', BASE_PATH . '/storage/uploads'),
         // Dung lượng tối đa của một tệp CV (KB).
         'cv_max_kb' => (int) Env::get('CV_MAX_KB', 5120),
         'cv_max_count' => (int) Env::get('CV_MAX_COUNT', 5),
