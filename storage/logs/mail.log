@@ -1,0 +1,15 @@
+==== 2026-12-16 16:45:03 ====
+From: no-reply@example.com
+To: test@gmail.com
+Subject: Đặt lại mật khẩu Mini ATS
+
+Xin chào test,
+
+Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản test@gmail.com.
+Mở liên kết sau để tạo mật khẩu mới (hiệu lực trong 30 phút, chỉ dùng một lần):
+
+http://localhost:8000/reset-password?token=1d084fd134894a12a3fb09873d3433fabb0fb6854b6555688ead656011aca7e4
+
+Nếu bạn không yêu cầu, hãy bỏ qua email này; mật khẩu hiện tại vẫn được giữ nguyên.
+
+

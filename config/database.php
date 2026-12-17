@@ -9,6 +9,4 @@ return [
     'user' => Env::get('DB_USER', 'root'),
     'pass' => (string) Env::get('DB_PASS', ''),
     'charset' => 'utf8mb4',
-    // Đường dẫn file CA để kết nối MySQL qua SSL (bắt buộc với Azure Database for MySQL); để trống khi chạy local.
-    'ssl_ca' => Env::get('DB_SSL_CA'),
 ];
