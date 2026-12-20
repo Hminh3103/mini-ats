@@ -1,0 +1,2 @@
+# Script chạy trên Linux: giữ LF để bash không lỗi "\r: command not found".
+* text eol=lf
