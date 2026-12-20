@@ -22,7 +22,7 @@ mini-ats/
 ├── .env.example         # Mẫu biến môi trường
 ├── .gitignore           # Loại trừ cấu hình cục bộ, thư viện cài đặt và tệp tải lên
 ├── AGENTS.md            # Quy ước dự án dành cho trợ lý lập trình
-└── composer.json        # PSR-4 autoload (tuỳ chọn; có autoloader dự phòng)
+└── composer.json        # PSR-4 autoload (tuỳ chọn; có autoloa der dự phòng)
 ```
 
 ## Luồng xử lý

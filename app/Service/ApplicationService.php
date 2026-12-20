@@ -171,7 +171,11 @@ final class ApplicationService
         return [
             'application' => $application,
             'histories' => $this->histories->listForApplication($applicationId),
-            'interviews' => $this->interviews->listForApplication($applicationId),
+            // Nhận xét phỏng vấn là nội bộ của nhà tuyển dụng.
+            'interviews' => array_map(
+                static fn (array $i): array => array_replace($i, ['feedback' => null]),
+                $this->interviews->listForApplication($applicationId),
+            ),
         ];
     }
 
