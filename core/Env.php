@@ -26,7 +26,10 @@ final class Env
             }
 
             if (getenv($key) === false) {
-                putenv("$key=$value");
+                // Hosting miễn phí (vd InfinityFree) có thể tắt putenv(); get() đọc $_ENV trước nên vẫn đủ.
+                if (function_exists('putenv')) {
+                    putenv("$key=$value");
+                }
                 $_ENV[$key] = $value;
             }
         }
