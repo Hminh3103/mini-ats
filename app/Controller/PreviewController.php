@@ -26,7 +26,6 @@ final class PreviewController extends Controller
         '/notifications' => ['file' => 'candidate/notifications.html', 'roles' => ['candidate']],
 
         '/company/dashboard' => ['file' => 'company/dashboard.html', 'roles' => ['company']],
-        '/company/profile' => ['file' => 'company/profile.html', 'roles' => ['company']],
         '/company/hr' => ['file' => 'company/hr-index.html', 'roles' => ['company']],
         '/company/hr/create' => ['file' => 'company/hr-create.html', 'roles' => ['company']],
 

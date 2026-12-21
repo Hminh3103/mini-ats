@@ -62,7 +62,7 @@ final class Application extends Model
     {
         $sql = 'SELECT a.id, a.job_id, a.status, a.created_at, a.cv_original_name,
                        COALESCE(cv.title, a.cv_original_name) AS cv_title,
-                       j.title AS job_title, c.name AS company_name
+                       j.title AS job_title, c.name AS company_name, c.logo_path AS company_logo
                 FROM applications a
                 JOIN jobs j ON j.id = a.job_id
                 JOIN companies c ON c.id = j.company_id
@@ -96,7 +96,7 @@ final class Application extends Model
     public function findForCandidate(int $id, int $candidateId): ?array
     {
         return $this->fetch(
-            'SELECT a.*, j.title AS job_title, j.company_id, c.name AS company_name, cv.title AS cv_title
+            'SELECT a.*, j.title AS job_title, j.company_id, c.name AS company_name, c.logo_path AS company_logo, cv.title AS cv_title
              FROM applications a
              JOIN jobs j ON j.id = a.job_id
              JOIN companies c ON c.id = j.company_id

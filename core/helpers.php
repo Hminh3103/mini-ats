@@ -186,6 +186,17 @@ function initial(string $text): string
     return mb_strtoupper(mb_substr($text, 0, 1)) ?: '?';
 }
 
+/** URL logo công ty, null khi chưa có logo (view sẽ hiển thị chữ cái đầu). */
+function company_logo_url(int|string|null $companyId, ?string $logoPath): ?string
+{
+    if (!$companyId || $logoPath === null || $logoPath === '') {
+        return null;
+    }
+
+    // Tên tệp ngẫu nhiên đổi mỗi lần tải logo mới nên dùng làm phiên bản để trình duyệt không giữ ảnh cũ.
+    return url('/companies/' . (int) $companyId . '/logo', ['v' => substr(md5($logoPath), 0, 8)]);
+}
+
 /** Đường dẫn (không kèm thư mục con) của request hiện tại, dùng đánh dấu menu đang mở. */
 function current_path(): string
 {
@@ -227,6 +238,9 @@ function icon(string $name, string $class = 'h-4 w-4'): string
         'clock' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
         'video' => 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
         'phone' => 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+        'building' => 'M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4',
+        'menu' => 'M4 6h16M4 12h16M4 18h16',
+        'eye' => 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
         'home' => 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
         'filter' => 'M3 5h18l-7 8v6l-4 2v-8z',
     ];

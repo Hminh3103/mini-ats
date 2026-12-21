@@ -88,6 +88,10 @@ Các màn hình của HR, tài khoản công ty, Admin và một số trang ứn
 
 Khi `MAIL_DRIVER=log` (mặc định), email đặt lại mật khẩu được ghi vào `storage/logs/mail.log`; mở liên kết trong đó để thử luồng khôi phục mật khẩu.
 
+Để gửi email thật, đặt `MAIL_DRIVER=smtp` và điền `MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION`, `MAIL_USERNAME`, `MAIL_PASSWORD` trong `.env` (xem ví dụ Gmail trong `.env.example`; Gmail cần App Password và `MAIL_FROM` trùng `MAIL_USERNAME`). Nếu gửi thất bại, người dùng vẫn thấy thông báo chung (để không lộ email nào có tài khoản) và lỗi được ghi vào `storage/logs/mail-error.log`.
+
+Tài khoản công ty sửa hồ sơ và tải logo (PNG/JPG/WEBP, tối đa `LOGO_MAX_KB`, kiểm tra nội dung thật của ảnh) tại `/company/profile`. Logo lưu trong `storage/uploads/logos/` và được phục vụ qua `/companies/{id}/logo`, hiển thị trên danh sách và chi tiết việc làm.
+
 ### Chạy bằng XAMPP
 
 1. Bật **Apache** và **MySQL** trong XAMPP Control Panel. Nếu chưa có database `mini_ats`, nhập `database/schema.sql` qua phpMyAdmin.

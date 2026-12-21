@@ -5,6 +5,7 @@
 use App\Controller\AccountController;
 use App\Controller\ApplicationController;
 use App\Controller\AuthController;
+use App\Controller\CompanyController;
 use App\Controller\CvController;
 use App\Controller\JobController;
 use App\Controller\PasswordResetController;
@@ -56,6 +57,11 @@ $router->get('/candidate/applications', [ApplicationController::class, 'index'],
 $router->get('/candidate/applications/{id}', [ApplicationController::class, 'show'], $candidate);
 $router->get('/candidate/applications/{id}/cv', [ApplicationController::class, 'downloadCv'], $candidate);
 $router->post('/candidate/applications/{id}/withdraw', [ApplicationController::class, 'withdraw'], $candidate);
+
+// Hồ sơ công ty và logo
+$router->get('/company/profile', [CompanyController::class, 'showProfile'], ['auth' => ['company']]);
+$router->post('/company/profile', [CompanyController::class, 'updateProfile'], ['auth' => ['company']]);
+$router->get('/companies/{id}/logo', [CompanyController::class, 'logo']);
 
 // Các màn hình còn là bản xem trước tĩnh (chưa có backend), vẫn kiểm tra quyền theo vai trò.
 foreach (PreviewController::PAGES as $path => $page) {

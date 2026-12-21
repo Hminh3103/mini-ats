@@ -46,7 +46,7 @@ final class FavoriteJob extends Model
     {
         return $this->fetchAll(
             'SELECT j.id, j.title, j.location, j.salary_min, j.salary_max, j.deadline, j.status,
-                    c.name AS company_name, c.status AS company_status, f.created_at AS saved_at,
+                    j.company_id, c.name AS company_name, c.status AS company_status, c.logo_path AS company_logo, f.created_at AS saved_at,
                     a.id AS application_id
              FROM favorite_jobs f
              JOIN jobs j ON j.id = f.job_id

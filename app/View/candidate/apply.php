@@ -20,7 +20,7 @@ $applyPath = '/jobs/' . $job['id'] . '/apply';
   <a href="<?= e($jobUrl) ?>" class="mb-4 inline-flex items-center gap-1 text-sm text-ink-muted-48 hover:text-primary"><?= icon('arrow-left') ?>Quay lại tin tuyển dụng</a>
 
   <div class="card mb-6 flex items-center gap-4 p-5">
-    <div aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-lg font-semibold text-primary"><?= e(initial($job['company_name'])) ?></div>
+    <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-lg font-semibold text-primary', 'name' => $job['company_name'], 'companyId' => $job['company_id'] ?? null, 'logoPath' => $job['company_logo'] ?? null]) ?>
     <div class="min-w-0">
       <p class="text-xs text-ink-muted-48">Bạn đang ứng tuyển vị trí</p>
       <h1 class="truncate font-display text-lg font-semibold"><?= e($job['title']) ?></h1>

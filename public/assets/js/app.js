@@ -164,13 +164,30 @@ document.querySelectorAll('[data-menu]').forEach(function (menu) {
   if (backdrop) backdrop.addEventListener('click', function () { setOpen(false); });
 })();
 
-// Đóng Flash Message.
-document.querySelectorAll('[data-dismiss]').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var flash = button.closest('[data-flash]');
-    if (flash) flash.remove();
+// Đóng Flash Message: bấm nút X hoặc tự ẩn sau 2 giây.
+(function () {
+  var FLASH_AUTO_HIDE_MS = 2000;
+  var FLASH_FADE_MS = 300;
+
+  function removeFlash(flash) {
+    if (!flash || flash.dataset.flashClosing) return;
+    flash.dataset.flashClosing = '1';
+    flash.style.transition = 'opacity ' + FLASH_FADE_MS + 'ms ease';
+    flash.style.opacity = '0';
+    setTimeout(function () {
+      var container = flash.closest('[data-flash-container]');
+      flash.remove();
+      // Bỏ luôn khung bao ngoài khi hết thông báo để không để lại khoảng trống phía trên trang.
+      if (container && !container.querySelector('[data-flash]')) container.remove();
+    }, FLASH_FADE_MS);
+  }
+
+  document.querySelectorAll('[data-flash]').forEach(function (flash) {
+    var button = flash.querySelector('[data-dismiss]');
+    if (button) button.addEventListener('click', function () { removeFlash(flash); });
+    setTimeout(function () { removeFlash(flash); }, FLASH_AUTO_HIDE_MS);
   });
-});
+})();
 
 // Hộp thoại xác nhận dùng thẻ <dialog>.
 document.querySelectorAll('[data-dialog-open]').forEach(function (button) {
@@ -205,5 +222,29 @@ document.querySelectorAll('[data-file-input]').forEach(function (input) {
       input.setCustomValidity('');
     }
     target.textContent = file ? file.name : target.dataset.empty;
+  });
+});
+
+// Xem trước ảnh logo vừa chọn trước khi lưu (chỉ hiển thị phía trình duyệt, server vẫn kiểm tra nội dung tệp).
+document.querySelectorAll('[data-image-preview]').forEach(function (input) {
+  var preview = document.getElementById(input.dataset.imagePreview);
+  if (!preview || !window.URL) return;
+  var fallback = document.getElementById('logo-initial');
+  var original = preview.getAttribute('src');
+  var wasHidden = preview.hidden;
+  input.addEventListener('change', function () {
+    var file = input.files.length ? input.files[0] : null;
+    if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+    if (file && /^image\/(png|jpeg|webp)$/.test(file.type)) {
+      preview.dataset.objectUrl = URL.createObjectURL(file);
+      preview.src = preview.dataset.objectUrl;
+      preview.hidden = false;
+      if (fallback) fallback.hidden = true;
+    } else {
+      delete preview.dataset.objectUrl;
+      preview.src = original || '';
+      preview.hidden = wasHidden;
+      if (fallback) fallback.hidden = !wasHidden;
+    }
   });
 });

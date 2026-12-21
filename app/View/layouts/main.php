@@ -46,20 +46,26 @@ $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài kh
     <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
       <a href="<?= e(url('/')) ?>" class="flex shrink-0 items-center"><img src="<?= e(asset('images/Logo-ATS.png')) ?>" alt="Mini ATS - Trang chủ" class="h-9 w-auto"></a>
 
-      <nav aria-label="Điều hướng chính" class="min-w-0 flex-1 overflow-x-auto">
-        <ul class="flex items-center gap-1 text-sm md:justify-center">
-          <?php if ($role === 'candidate'): ?>
-            <?php foreach ([['/candidate/applications', 'Hồ sơ ứng tuyển'], ['/candidate/saved-jobs', 'Việc đã lưu']] as [$href, $label]): ?>
-              <li class="hidden sm:block">
-                <a href="<?= e(url($href)) ?>" <?= $isActive($href) ? 'aria-current="page"' : '' ?>
-                   class="block whitespace-nowrap rounded-full px-3 py-1.5 transition <?= $isActive($href) ? 'font-semibold text-primary' : 'text-ink-muted-80 hover:text-ink' ?>"><?= e($label) ?></a>
-              </li>
-            <?php endforeach; ?>
-          <?php endif; ?>
+      <?php // Mobile chỉ giữ logo và menu tài khoản; điều hướng hiện từ md trở lên. ?>
+      <nav aria-label="Điều hướng chính" class="hidden min-w-0 flex-1 md:block">
+        <ul class="flex items-center justify-center gap-1 text-sm">
+          <?php
+          // Khách cũng thấy các mục ứng viên: bấm vào sẽ được đưa tới đăng nhập rồi quay lại đúng trang (auth_intended).
+          $navItems = [['/', 'Việc làm']];
+          if ($role === null || $role === 'candidate') {
+              array_push($navItems, ['/candidate/saved-jobs', 'Việc đã lưu'], ['/candidate/applications', 'Hồ sơ ứng tuyển'], ['/candidate/cvs', 'Quản lý CV']);
+          }
+          ?>
+          <?php foreach ($navItems as [$href, $label]): ?>
+            <li>
+              <a href="<?= e(url($href)) ?>" <?= $isActive($href) ? 'aria-current="page"' : '' ?>
+                 class="block whitespace-nowrap rounded-full px-3 py-1.5 transition <?= $isActive($href) ? 'font-semibold text-primary' : 'text-ink-muted-80 hover:text-ink' ?>"><?= e($label) ?></a>
+            </li>
+          <?php endforeach; ?>
         </ul>
       </nav>
 
-      <div class="flex shrink-0 items-center gap-2">
+      <div class="ml-auto flex shrink-0 items-center gap-2">
         <?php if ($user === null): ?>
           <a href="<?= e(url('/register')) ?>" class="hidden text-sm text-ink-muted-80 hover:text-primary sm:inline">Đăng ký</a>
           <a href="<?= e(url('/login')) ?>" class="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-primary-focus">Đăng nhập</a>
@@ -101,10 +107,7 @@ $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài kh
     </div>
   </header>
 
-  <?php $flashHtml = View::partial('partials/flash'); ?>
-  <?php if (trim($flashHtml) !== ''): ?>
-    <div class="mx-auto w-full max-w-6xl px-4 pt-6 [&>[data-flash]:last-child]:mb-0"><?= $flashHtml ?></div>
-  <?php endif; ?>
+  <?= View::partial('partials/flash') ?>
 
   <?= $content ?>
 

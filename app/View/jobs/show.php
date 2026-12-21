@@ -44,7 +44,7 @@ $isGuest = !Auth::check();
     <div class="space-y-6">
       <section class="card p-6">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-divider-soft bg-surface-pearl font-display text-2xl font-semibold text-primary"><?= e(initial($job['company_name'])) ?></div>
+          <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-divider-soft bg-surface-pearl font-display text-2xl font-semibold text-primary', 'name' => $job['company_name'], 'companyId' => $job['company_id'] ?? null, 'logoPath' => $job['company_logo'] ?? null]) ?>
           <div class="min-w-0 flex-1">
             <h1 class="font-display text-2xl font-semibold tracking-tight"><?= e($job['title']) ?></h1>
             <p class="mt-1 text-sm text-ink-muted-80"><?= e($job['company_name']) ?></p>

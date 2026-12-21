@@ -30,9 +30,17 @@ return [
     ],
 
     'mail' => [
-        // log: ghi email vào storage/logs/mail.log (khi chưa có SMTP); mail: dùng hàm mail() của PHP.
+        // smtp: gửi thật qua máy chủ SMTP; log: ghi email vào storage/logs/mail.log (khi chưa có SMTP); mail: dùng hàm mail() của PHP.
         'driver' => Env::get('MAIL_DRIVER', 'log'),
         'from' => Env::get('MAIL_FROM', 'no-reply@example.com'),
+        'from_name' => Env::get('MAIL_FROM_NAME', Env::get('APP_NAME', 'Mini ATS')),
+        'host' => Env::get('MAIL_HOST', ''),
+        'port' => (int) Env::get('MAIL_PORT', 587),
+        // tls: STARTTLS (cổng 587); ssl: mã hóa ngay từ đầu (cổng 465); none: không mã hóa (chỉ dùng cho SMTP nội bộ).
+        'encryption' => Env::get('MAIL_ENCRYPTION', 'tls'),
+        'username' => Env::get('MAIL_USERNAME', ''),
+        'password' => Env::get('MAIL_PASSWORD', ''),
+        'timeout' => (int) Env::get('MAIL_TIMEOUT', 15),
     ],
 
     // Thư mục ghi log (vd: mail.log). Trên server nên đặt ngoài thư mục mã nguồn để không bị xóa khi cập nhật code.
@@ -44,5 +52,7 @@ return [
         // Dung lượng tối đa của một tệp CV (KB).
         'cv_max_kb' => (int) Env::get('CV_MAX_KB', 5120),
         'cv_max_count' => (int) Env::get('CV_MAX_COUNT', 5),
+        // Dung lượng tối đa của logo công ty (KB).
+        'logo_max_kb' => (int) Env::get('LOGO_MAX_KB', 2048),
     ],
 ];

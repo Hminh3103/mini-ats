@@ -31,7 +31,7 @@ final class Job extends Model
     private const VISIBLE = "j.status = 'open' AND (j.deadline IS NULL OR j.deadline >= CURDATE()) AND c.status = 'active'";
 
     private const LIST_COLUMNS = 'j.id, j.title, j.location, j.level, j.employment_type, j.salary_min, j.salary_max,
-        j.deadline, j.published_at, j.status, c.id AS company_id, c.name AS company_name, c.status AS company_status,
+        j.deadline, j.published_at, j.status, c.id AS company_id, c.name AS company_name, c.status AS company_status, c.logo_path AS company_logo,
         cat.name AS category_name';
 
     /**
@@ -94,7 +94,7 @@ final class Job extends Model
     {
         return $this->fetch(
             'SELECT j.*, c.name AS company_name, c.description AS company_description, c.address AS company_address,
-                    c.company_size, c.website AS company_website, cat.name AS category_name
+                    c.company_size, c.website AS company_website, c.logo_path AS company_logo, cat.name AS category_name
              FROM jobs j JOIN companies c ON c.id = j.company_id
              LEFT JOIN job_categories cat ON cat.id = j.category_id
              WHERE j.id = ? AND ' . self::VISIBLE,
