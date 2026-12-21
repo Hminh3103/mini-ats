@@ -92,7 +92,7 @@ Quy tắc phân lớp:
 
 Các màn hình quản lý (HR, tài khoản công ty, Admin) dùng `layouts/dashboard` với thanh bên theo vai trò; view đặt theo vai trò trong `app/View/hr/`, `app/View/company/`, `app/View/admin/`, còn màn hình dùng chung nhiều vai trò nằm theo chức năng (`app/View/interviews/`, `app/View/notifications/`). Model đặt theo bảng (`Job`, `Application`, `Interview`, `Company`, `User`, `Notification`…).
 
-Một số màn hình vẫn là bản xem trước tĩnh với dữ liệu minh họa (`App\Controller\PreviewController`) nhưng đã được bảo vệ theo vai trò: `/screens`. Trang công ty công khai nằm ở `/companies/{id}` và chỉ mở được với công ty đang hoạt động.
+Hiện không còn màn hình nào là bản xem trước tĩnh; `App\Controller\PreviewController` vẫn được giữ để khai báo màn hình HTML tĩnh (kèm kiểm tra vai trò) khi cần. Trang công ty công khai nằm ở `/companies/{id}` và chỉ mở được với công ty đang hoạt động.
 
 Khi `MAIL_DRIVER=log` (mặc định), email đặt lại mật khẩu được ghi vào `storage/logs/mail.log`; mở liên kết trong đó để thử luồng khôi phục mật khẩu.
 

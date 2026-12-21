@@ -15,9 +15,7 @@ use Core\Response;
 final class PreviewController extends Controller
 {
     /** Đường dẫn => tệp HTML trong app/View và vai trò được xem (null = công khai). */
-    public const PAGES = [
-        '/screens' => ['file' => 'screens.html', 'roles' => null],
-    ];
+    public const PAGES = [];
 
     public function show(Request $request): Response
     {
