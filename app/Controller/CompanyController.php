@@ -6,19 +6,18 @@ namespace App\Controller;
 
 use App\Service\AuthService;
 use App\Service\CompanyProfileService;
-use App\Service\ServiceException;
-use App\Service\ValidationException;
-use Core\Auth;
+use App\Service\CompanyService;
 use Core\HttpException;
 use Core\Request;
 use Core\Response;
-use Core\Session;
 use Core\Storage;
 
-final class CompanyController extends Controller
+final class CompanyController extends ManageController
 {
-    public function __construct(private readonly CompanyProfileService $profiles = new CompanyProfileService())
-    {
+    public function __construct(
+        private readonly CompanyProfileService $profiles = new CompanyProfileService(),
+        private readonly CompanyService $companies = new CompanyService(),
+    ) {
     }
 
     public function showProfile(Request $request): Response
@@ -35,37 +34,17 @@ final class CompanyController extends Controller
             'sizes' => CompanyProfileService::COMPANY_SIZES,
             'logoMaxBytes' => CompanyProfileService::logoMaxBytes(),
         ], 'layouts/dashboard');
-use App\Service\CompanyService;
-use Core\Request;
-use Core\Response;
-
-final class CompanyController extends ManageController
-{
-    public function __construct(private readonly CompanyService $companies = new CompanyService())
-    {
-    }
-
-    public function profile(Request $request): Response
-    {
-        return $this->view('manage/company', ['title' => 'Hồ sơ công ty', 'company' => $this->companies->profile($this->companyId())]);
     }
 
     public function updateProfile(Request $request): Response
     {
-        try {
-            $this->profiles->update(
+        return $this->act($request, '/company/profile', 'Đã lưu hồ sơ công ty.',
+            fn () => $this->profiles->update(
                 $this->companyId(),
                 $request->all(),
                 $request->file('logo'),
                 $request->input('remove_logo') === '1',
-            );
-        } catch (ValidationException $e) {
-            return $this->backWithErrors('/company/profile', $e, $request);
-        } catch (ServiceException $e) {
-            return $this->redirectWith('/company/profile', 'error', $e->getMessage());
-        }
-
-        return $this->redirectWith('/company/profile', 'success', 'Đã lưu hồ sơ công ty.');
+            ));
     }
 
     /** Logo là thông tin công khai (hiện trên tin tuyển dụng) nên không yêu cầu đăng nhập. */
@@ -81,18 +60,6 @@ final class CompanyController extends ManageController
         }
 
         return Response::image(Storage::path($path), $mime);
-    }
-
-    private function companyId(): int
-    {
-        $companyId = (int) (Auth::user()['company_id'] ?? 0);
-        if ($companyId === 0) {
-            throw new HttpException(403);
-        }
-
-        return $companyId;
-        return $this->act($request, '/company/profile', 'Đã lưu hồ sơ công ty.',
-            fn () => $this->companies->updateProfile($this->companyId(), $request->all()));
     }
 
     public function hr(Request $request): Response

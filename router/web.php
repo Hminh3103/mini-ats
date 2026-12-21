@@ -106,8 +106,6 @@ $router->get('/hr/reports', [ReportController::class, 'reports'], $recruiter);
 $router->get('/hr/reports/export', [ReportController::class, 'export'], $recruiter);
 
 // Công ty, tài khoản HR và duyệt công ty
-$router->get('/company/profile', [CompanyController::class, 'profile'], $owner);
-$router->post('/company/profile', [CompanyController::class, 'updateProfile'], $owner);
 $router->get('/company/hr', [CompanyController::class, 'hr'], $owner);
 $router->get('/company/hr/create', [CompanyController::class, 'hr'], $owner);
 $router->post('/company/hr', [CompanyController::class, 'createHr'], $owner);
