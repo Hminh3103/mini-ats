@@ -36,6 +36,27 @@ final class Response
         return new self('', 303, ['Location' => url($path, $query)]);
     }
 
+    /**
+     * Hiển thị ảnh nằm ngoài document root ngay trong trang (vd: logo công ty).
+     * URL ảnh có kèm phiên bản (?v=) đổi theo tên tệp nên cho phép trình duyệt cache lâu.
+     */
+    public static function image(string $file, string $mime): self
+    {
+        $response = new self('', 200, [
+            'Content-Type' => $mime,
+            'Content-Length' => (string) filesize($file),
+            'X-Content-Type-Options' => 'nosniff',
+            // Chặn mọi script nếu ảnh bị mở trực tiếp, phòng trường hợp nội dung lọt qua kiểm tra.
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+            'Cache-Control' => 'public, max-age=604800',
+        ]);
+        $response->sender = static function () use ($file): void {
+            readfile($file);
+        };
+
+        return $response;
+    }
+
     /** Gửi tệp nằm ngoài document root dưới dạng tải xuống. */
     public static function download(string $file, string $downloadName, string $mime): self
     {

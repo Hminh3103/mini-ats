@@ -63,15 +63,20 @@ final class PasswordResetService
         });
 
         $link = absolute_url('/reset-password', ['token' => $token]);
-        $this->mailer->send(
-            $user['email'],
-            'Đặt lại mật khẩu Mini ATS',
-            "Xin chào {$user['full_name']},\n\n"
-            . "Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản {$user['email']}.\n"
-            . "Mở liên kết sau để tạo mật khẩu mới (hiệu lực trong {$ttl} phút, chỉ dùng một lần):\n\n"
-            . "$link\n\n"
-            . "Nếu bạn không yêu cầu, hãy bỏ qua email này; mật khẩu hiện tại vẫn được giữ nguyên.\n",
-        );
+        try {
+            $this->mailer->send(
+                $user['email'],
+                'Đặt lại mật khẩu Mini ATS',
+                "Xin chào {$user['full_name']},\n\n"
+                . "Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản {$user['email']}.\n"
+                . "Mở liên kết sau để tạo mật khẩu mới (hiệu lực trong {$ttl} phút, chỉ dùng một lần):\n\n"
+                . "$link\n\n"
+                . "Nếu bạn không yêu cầu, hãy bỏ qua email này; mật khẩu hiện tại vẫn được giữ nguyên.\n",
+            );
+        } catch (\RuntimeException $e) {
+            // Không báo lỗi ra màn hình vì sẽ tiết lộ email này có tài khoản; ghi log để quản trị viên kiểm tra cấu hình SMTP.
+            Mailer::logError('Gửi email đặt lại mật khẩu thất bại (user #' . $user['id'] . '): ' . $e->getMessage());
+        }
     }
 
     /** Thông tin token còn hiệu lực (email chủ tài khoản) hoặc null nếu hết hạn/đã dùng/không tồn tại. */

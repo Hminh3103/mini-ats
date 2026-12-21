@@ -10,8 +10,7 @@ $canSchedule = in_array($application['status'], RecruitmentService::SCHEDULABLE,
 $field = 'w-full rounded border p-2';
 $button = 'rounded border px-4 py-2 font-medium';
 ?>
-<div class="mx-auto max-w-3xl space-y-6 p-4">
-    <?= \Core\View::partial('partials/manage-nav') ?>
+<div class="mx-auto max-w-3xl space-y-6">
     <a class="underline" href="<?= e(url('/hr/applications')) ?>">← Danh sách hồ sơ</a>
 
     <section class="space-y-1">

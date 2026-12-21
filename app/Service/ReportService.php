@@ -4,42 +4,16 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Model\Insight;
 use App\Model\Interview;
+use App\Model\Job;
 
-final class InsightService
+/** Số liệu tổng quan và báo cáo tuyển dụng của một công ty. */
+final class ReportService
 {
-    public function __construct(private readonly Insight $data = new Insight())
-    {
-    }
-
-    public function companyInterviews(int $companyId, string $status): array
-    {
-        return $this->data->companyInterviews($companyId, array_key_exists($status, Interview::STATUS_LABELS) ? $status : null);
-    }
-
-    public function candidateInterviews(int $candidateId): array
-    {
-        return $this->data->candidateInterviews($candidateId);
-    }
-
-    public function notifications(int $userId): array
-    {
-        return $this->data->notifications($userId);
-    }
-
-    /** Đánh dấu đã đọc; trả về đường dẫn của thông báo. */
-    public function open(int $id, int $userId): string
-    {
-        $item = $this->data->notification($id, $userId) ?? throw new ServiceException('Không tìm thấy thông báo.');
-        $this->data->markRead($userId, $id);
-
-        return $item['link'] ?? '';
-    }
-
-    public function readAll(int $userId): void
-    {
-        $this->data->markRead($userId);
+    public function __construct(
+        private readonly Job $jobs = new Job(),
+        private readonly Interview $interviews = new Interview(),
+    ) {
     }
 
     /** @return array{from: string, to: string, rows: array, totals: array<string, int>} */
@@ -47,7 +21,7 @@ final class InsightService
     {
         $from = self::date($from) ?? '2000-01-01';
         $to = self::date($to) ?? date('Y-m-d');
-        $rows = $this->data->report($companyId, $from, $to);
+        $rows = $this->jobs->reportForCompany($companyId, $from, $to);
         $totals = [];
         foreach (['total', 'pending', 'reviewing', 'interview', 'passed', 'rejected', 'withdrawn'] as $key) {
             $totals[$key] = (int) array_sum(array_column($rows, $key));
@@ -59,12 +33,12 @@ final class InsightService
     public function dashboard(int $companyId): array
     {
         $upcoming = array_filter(
-            $this->data->companyInterviews($companyId, 'scheduled'),
+            $this->interviews->listForCompany($companyId, 'scheduled'),
             static fn (array $i): bool => $i['scheduled_at'] >= date('Y-m-d H:i:s'),
         );
 
         return $this->report($companyId) + [
-            'jobs' => $this->data->jobCounts($companyId),
+            'jobs' => $this->jobs->countByStatusForCompany($companyId),
             'upcoming' => array_slice(array_reverse($upcoming), 0, 5),
         ];
     }
@@ -75,9 +49,10 @@ final class InsightService
         $safe = static fn (mixed $v): string => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : (string) $v;
         $out = fopen('php://temp', 'r+');
         fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['Tin', 'Trạng thái', 'Lượt xem', 'Tổng hồ sơ', 'Chờ', 'Xem xét', 'Phỏng vấn', 'Đạt', 'Không đạt', 'Đã rút']);
+        // Truyền rõ escape rỗng (đúng RFC 4180 mà Excel đọc); bỏ trống thì PHP 8.4+ in cảnh báo Deprecated vào giữa file.
+        fputcsv($out, ['Tin', 'Trạng thái', 'Lượt xem', 'Tổng hồ sơ', 'Chờ', 'Xem xét', 'Phỏng vấn', 'Đạt', 'Không đạt', 'Đã rút'], escape: '');
         foreach ($rows as $row) {
-            fputcsv($out, array_map($safe, array_values($row)));
+            fputcsv($out, array_map($safe, array_values($row)), escape: '');
         }
         rewind($out);
 

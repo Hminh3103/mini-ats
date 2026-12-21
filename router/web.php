@@ -3,9 +3,11 @@
 /** @var Core\Router $router */
 
 use App\Controller\AccountController;
+use App\Controller\AdminController;
 use App\Controller\AdminJobController;
 use App\Controller\ApplicationController;
 use App\Controller\AuthController;
+use App\Controller\CandidateProfileController;
 use App\Controller\CompanyController;
 use App\Controller\CvController;
 use App\Controller\HrApplicationController;
@@ -44,6 +46,10 @@ $router->get('/forgot-password-sent', [PasswordResetController::class, 'sent'], 
 $router->get('/reset-password', [PasswordResetController::class, 'showReset']);
 $router->post('/reset-password', [PasswordResetController::class, 'reset']);
 
+// Hồ sơ cá nhân của ứng viên
+$router->get('/candidate/profile', [CandidateProfileController::class, 'show'], $candidate);
+$router->post('/candidate/profile', [CandidateProfileController::class, 'update'], $candidate);
+
 // Lưu tin tuyển dụng yêu thích
 $router->post('/jobs/{id}/save', [SavedJobController::class, 'toggle'], $candidate);
 $router->get('/candidate/saved-jobs', [SavedJobController::class, 'index'], $candidate);
@@ -64,6 +70,11 @@ $router->get('/candidate/applications/{id}', [ApplicationController::class, 'sho
 $router->get('/candidate/applications/{id}/cv', [ApplicationController::class, 'downloadCv'], $candidate);
 $router->post('/candidate/applications/{id}/withdraw', [ApplicationController::class, 'withdraw'], $candidate);
 
+// Hồ sơ công ty và logo
+$router->get('/company/profile', [CompanyController::class, 'showProfile'], ['auth' => ['company']]);
+$router->post('/company/profile', [CompanyController::class, 'updateProfile'], ['auth' => ['company']]);
+$router->get('/companies/{id}', [CompanyController::class, 'show']);
+$router->get('/companies/{id}/logo', [CompanyController::class, 'logo']);
 $recruiter = ['auth' => ['hr', 'company']];
 $owner = ['auth' => ['company']];
 $admin = ['auth' => ['admin']];
@@ -102,14 +113,17 @@ $router->get('/hr/reports', [ReportController::class, 'reports'], $recruiter);
 $router->get('/hr/reports/export', [ReportController::class, 'export'], $recruiter);
 
 // Công ty, tài khoản HR và duyệt công ty
-$router->get('/company/profile', [CompanyController::class, 'profile'], $owner);
-$router->post('/company/profile', [CompanyController::class, 'updateProfile'], $owner);
 $router->get('/company/hr', [CompanyController::class, 'hr'], $owner);
 $router->get('/company/hr/create', [CompanyController::class, 'hr'], $owner);
 $router->post('/company/hr', [CompanyController::class, 'createHr'], $owner);
 $router->post('/company/hr/{id}/status', [CompanyController::class, 'hrStatus'], $owner);
 $router->get('/admin/companies', [CompanyController::class, 'admin'], $admin);
 $router->post('/admin/companies/{id}/status', [CompanyController::class, 'moderate'], $admin);
+
+// Admin: tổng quan hệ thống và quản lý tài khoản
+$router->get('/admin/dashboard', [AdminController::class, 'dashboard'], $admin);
+$router->get('/admin/users', [AdminController::class, 'users'], $admin);
+$router->post('/admin/users/{id}/status', [AdminController::class, 'userStatus'], $admin);
 
 // Admin giám sát tin tuyển dụng
 $router->get('/admin/jobs', [AdminJobController::class, 'index'], $admin);

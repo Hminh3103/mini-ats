@@ -17,9 +17,7 @@ $barColors = [
     'withdrawn' => 'bg-gray-400',
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<div class="mx-auto w-full max-w-6xl space-y-6">
     <div>
         <h1 class="font-display text-2xl font-semibold tracking-tight">Tổng quan</h1>
         <p class="mt-1 text-sm text-ink-muted-48">Theo dõi tin tuyển dụng, hồ sơ ứng tuyển và lịch phỏng vấn sắp tới.</p>

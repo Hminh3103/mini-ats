@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Service\InsightService;
+use App\Service\RecruitmentService;
 use Core\Request;
 use Core\Response;
 
 final class InterviewController extends ManageController
 {
-    public function __construct(private readonly InsightService $insight = new InsightService())
+    public function __construct(private readonly RecruitmentService $recruitment = new RecruitmentService())
     {
     }
 
@@ -18,17 +18,17 @@ final class InterviewController extends ManageController
     {
         $status = $request->query('status');
 
-        return $this->view('manage/interviews', [
+        return $this->page('interviews/index', [
             'title' => 'Lịch phỏng vấn', 'recruiter' => true, 'status' => $status,
-            'interviews' => $this->insight->companyInterviews($this->companyId(), $status),
+            'interviews' => $this->recruitment->companyInterviews($this->companyId(), $status),
         ]);
     }
 
     public function candidate(Request $request): Response
     {
-        return $this->view('manage/interviews', [
+        return $this->page('interviews/index', [
             'title' => 'Lịch phỏng vấn của tôi', 'recruiter' => false, 'status' => '',
-            'interviews' => $this->insight->candidateInterviews($this->userId()),
+            'interviews' => $this->recruitment->candidateInterviews($this->userId()),
         ]);
     }
 

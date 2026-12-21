@@ -22,7 +22,7 @@ use App\Model\Job;
       <?php foreach ($jobs as $job): $open = Job::isAcceptingApplications($job); ?>
         <li class="card flex flex-col p-5 <?= $open ? '' : 'opacity-70' ?>">
           <div class="flex items-start gap-4">
-            <div aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-lg font-semibold text-primary"><?= e(initial($job['company_name'])) ?></div>
+            <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-lg font-semibold text-primary', 'name' => $job['company_name'], 'companyId' => $job['company_id'] ?? null, 'logoPath' => $job['company_logo'] ?? null]) ?>
             <div class="min-w-0 flex-1">
               <h2 class="line-clamp-2 font-semibold leading-snug">
                 <?php if ($open): ?>

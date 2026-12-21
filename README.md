@@ -83,10 +83,22 @@ Quy tắc phân lớp:
 | Rút hồ sơ | `POST /candidate/applications/{id}/withdraw` | Chỉ khi `pending`, `reviewing`, `interview`; hủy lịch phỏng vấn còn hẹn và thông báo cho công ty. |
 | Lưu tin yêu thích | `POST /jobs/{id}/save`, `/candidate/saved-jobs` | Hoạt động cả khi tắt JavaScript; có JS thì lưu/bỏ lưu không tải lại trang. |
 | Flash Message | mọi trang | Thông báo tạm trong Session, hiển thị một lần rồi tự xóa (`app/View/partials/flash.php`). |
+| Tin tuyển dụng (HR, công ty) | `/hr/jobs`, `/hr/jobs/create`, `/hr/jobs/{id}/edit` | Tạo bản nháp, đăng, đóng; chỉ xóa được bản nháp chưa có hồ sơ. |
+| Xử lý hồ sơ, phỏng vấn | `/hr/applications`, `/hr/applications/{id}`, `/hr/interviews` | Đổi trạng thái, đặt/đổi/hủy lịch, ghi kết quả; ứng viên xem lịch tại `/candidate/interviews`. |
+| Thông báo | `/hr/notifications`, `/notifications` | Thông báo lưu trong DB, đánh dấu đã đọc. |
+| Tổng quan, báo cáo | `/hr/dashboard`, `/company/dashboard`, `/hr/reports` | Lọc theo ngày nộp hồ sơ, xuất CSV. |
+| Tài khoản HR | `/company/hr` | Tài khoản công ty tạo, khóa/mở khóa HR. |
+| Admin | `/admin/dashboard`, `/admin/users`, `/admin/companies`, `/admin/jobs` | Số liệu tổng quan; tìm, khóa/mở khóa tài khoản (trừ Admin); duyệt, tạm ngừng, khôi phục công ty; giám sát và đóng tin. |
 
-Các màn hình của HR, tài khoản công ty, Admin và một số trang ứng viên (hồ sơ cá nhân, lịch phỏng vấn, thông báo) vẫn là bản xem trước tĩnh với dữ liệu minh họa (`App\Controller\PreviewController`), nhưng đã được bảo vệ theo vai trò.
+Các màn hình quản lý (HR, tài khoản công ty, Admin) dùng `layouts/dashboard` với thanh bên theo vai trò; view đặt theo vai trò trong `app/View/hr/`, `app/View/company/`, `app/View/admin/`, còn màn hình dùng chung nhiều vai trò nằm theo chức năng (`app/View/interviews/`, `app/View/notifications/`). Model đặt theo bảng (`Job`, `Application`, `Interview`, `Company`, `User`, `Notification`…).
+
+Hiện không còn màn hình nào là bản xem trước tĩnh; `App\Controller\PreviewController` vẫn được giữ để khai báo màn hình HTML tĩnh (kèm kiểm tra vai trò) khi cần. Trang công ty công khai nằm ở `/companies/{id}` và chỉ mở được với công ty đang hoạt động.
 
 Khi `MAIL_DRIVER=log` (mặc định), email đặt lại mật khẩu được ghi vào `storage/logs/mail.log`; mở liên kết trong đó để thử luồng khôi phục mật khẩu.
+
+Để gửi email thật, đặt `MAIL_DRIVER=smtp` và điền `MAIL_HOST`, `MAIL_PORT`, `MAIL_ENCRYPTION`, `MAIL_USERNAME`, `MAIL_PASSWORD` trong `.env` (xem ví dụ Gmail trong `.env.example`; Gmail cần App Password và `MAIL_FROM` trùng `MAIL_USERNAME`). Nếu gửi thất bại, người dùng vẫn thấy thông báo chung (để không lộ email nào có tài khoản) và lỗi được ghi vào `storage/logs/mail-error.log`.
+
+Tài khoản công ty sửa hồ sơ và tải logo (PNG/JPG/WEBP, tối đa `LOGO_MAX_KB`, kiểm tra nội dung thật của ảnh) tại `/company/profile`. Logo lưu trong `storage/uploads/logos/` và được phục vụ qua `/companies/{id}/logo`, hiển thị trên danh sách và chi tiết việc làm.
 
 ### Chạy bằng XAMPP
 

@@ -1,4 +1,4 @@
-<div class="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+<div class="mx-auto w-full max-w-4xl">
     <a class="mb-4 inline-block text-sm text-primary hover:underline" href="<?= e(url('/admin/jobs')) ?>">← Danh sách tin</a>
 
     <div class="card overflow-hidden">

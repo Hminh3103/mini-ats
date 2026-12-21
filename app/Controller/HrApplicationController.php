@@ -8,13 +8,12 @@ use App\Service\CvService;
 use App\Service\RecruitmentService;
 use App\Service\ServiceException;
 use App\Service\ValidationException;
-use Core\Auth;
 use Core\HttpException;
 use Core\Request;
 use Core\Response;
 use Core\Storage;
 
-final class HrApplicationController extends Controller
+final class HrApplicationController extends ManageController
 {
     public function __construct(private readonly RecruitmentService $recruitment = new RecruitmentService())
     {
@@ -30,7 +29,7 @@ final class HrApplicationController extends Controller
             $request->query('q'),
         );
 
-        return $this->view('hr/applications-index', $result + ['title' => 'Hồ sơ ứng tuyển']);
+        return $this->page('hr/applications-index', $result + ['title' => 'Hồ sơ ứng tuyển']);
     }
 
     public function show(Request $request): Response
@@ -38,7 +37,7 @@ final class HrApplicationController extends Controller
         $detail = $this->recruitment->detail($this->intParam($request), $this->companyId())
             ?? throw new HttpException(404);
 
-        return $this->view('hr/application-show', $detail + ['title' => 'Chi tiết hồ sơ']);
+        return $this->page('hr/application-show', $detail + ['title' => 'Chi tiết hồ sơ']);
     }
 
     public function downloadCv(Request $request): Response
@@ -56,21 +55,21 @@ final class HrApplicationController extends Controller
 
     public function updateStatus(Request $request): Response
     {
-        return $this->act($request, 'Đã cập nhật trạng thái.', fn (int $id) => $this->recruitment->changeStatus(
+        return $this->onApplication($request, 'Đã cập nhật trạng thái.', fn (int $id) => $this->recruitment->changeStatus(
             $id, $this->companyId(), $this->userId(), $request->input('status'),
         ));
     }
 
     public function schedule(Request $request): Response
     {
-        return $this->act($request, 'Đã đặt lịch phỏng vấn.', fn (int $id) => $this->recruitment->schedule(
+        return $this->onApplication($request, 'Đã đặt lịch phỏng vấn.', fn (int $id) => $this->recruitment->schedule(
             $id, $this->companyId(), $this->userId(), $request->all(),
         ));
     }
 
     public function complete(Request $request): Response
     {
-        return $this->act($request, 'Đã lưu kết quả phỏng vấn.', fn (int $id) => $this->recruitment->complete(
+        return $this->onApplication($request, 'Đã lưu kết quả phỏng vấn.', fn (int $id) => $this->recruitment->complete(
             $id, $this->companyId(), (int) $request->input('interview_id'),
             $request->input('result'), $request->input('feedback'),
         ));
@@ -78,19 +77,20 @@ final class HrApplicationController extends Controller
 
     public function reschedule(Request $request): Response
     {
-        return $this->act($request, 'Đã đổi lịch phỏng vấn.', fn (int $id) => $this->recruitment->reschedule(
+        return $this->onApplication($request, 'Đã đổi lịch phỏng vấn.', fn (int $id) => $this->recruitment->reschedule(
             $id, $this->companyId(), (int) $request->input('interview_id'), $request->all(),
         ));
     }
 
     public function cancel(Request $request): Response
     {
-        return $this->act($request, 'Đã hủy lịch phỏng vấn.', fn (int $id) => $this->recruitment->cancel(
+        return $this->onApplication($request, 'Đã hủy lịch phỏng vấn.', fn (int $id) => $this->recruitment->cancel(
             $id, $this->companyId(), (int) $request->input('interview_id'),
         ));
     }
 
-    private function act(Request $request, string $success, callable $action): Response
+    /** Thao tác trên một hồ sơ rồi quay lại trang chi tiết hồ sơ đó. */
+    private function onApplication(Request $request, string $success, callable $action): Response
     {
         $id = $this->intParam($request);
         $back = '/hr/applications/' . $id;
@@ -103,11 +103,5 @@ final class HrApplicationController extends Controller
         }
 
         return $this->redirectWith($back, 'success', $success);
-    }
-
-    /** Lấy công ty từ tài khoản đăng nhập, không bao giờ từ request. */
-    private function companyId(): int
-    {
-        return (int) (Auth::user()['company_id'] ?? 0);
     }
 }

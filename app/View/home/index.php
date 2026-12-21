@@ -119,7 +119,7 @@ if (isset($filters['type'])) { $chips[] = $types[$filters['type']]; }
       <?php foreach ($result['items'] as $job): $jobUrl = url('/jobs/' . $job['id']); ?>
         <li class="flex flex-col rounded-2xl border border-hairline bg-canvas p-5 transition hover:border-primary/40 hover:shadow-md">
           <div class="flex items-start gap-4">
-            <div aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary"><?= e(initial($job['company_name'])) ?></div>
+            <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary', 'name' => $job['company_name'], 'companyId' => $job['company_id'] ?? null, 'logoPath' => $job['company_logo'] ?? null]) ?>
             <div class="min-w-0 flex-1">
               <h3 class="line-clamp-2 font-semibold leading-snug"><a href="<?= e($jobUrl) ?>" class="hover:text-primary"><?= e($job['title']) ?></a></h3>
               <p class="mt-1 truncate text-sm text-ink-muted-48"><?= e($job['company_name']) ?></p>

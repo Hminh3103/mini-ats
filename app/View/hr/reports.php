@@ -9,9 +9,7 @@ $columns = [
     'withdrawn' => 'Đã rút',
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<div class="mx-auto w-full max-w-6xl space-y-5">
     <div>
         <h1 class="font-display text-2xl font-semibold tracking-tight">Thống kê và báo cáo</h1>
         <p class="mt-1 text-sm text-ink-muted-48">Hiệu quả tuyển dụng theo từng vị trí và khoảng thời gian.</p>

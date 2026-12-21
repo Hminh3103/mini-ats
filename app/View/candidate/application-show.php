@@ -16,7 +16,7 @@ $isLink = static fn (?string $value): bool => $value !== null && preg_match('#^h
   <a href="<?= e(url('/candidate/applications')) ?>" class="mb-4 inline-flex items-center gap-1 text-sm text-ink-muted-48 hover:text-primary"><?= icon('arrow-left') ?>Hồ sơ ứng tuyển</a>
 
   <section class="card mb-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-    <div aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary"><?= e(initial($application['company_name'])) ?></div>
+    <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-divider-soft bg-surface-pearl font-display text-xl font-semibold text-primary', 'name' => $application['company_name'], 'companyId' => $application['company_id'] ?? null, 'logoPath' => $application['company_logo'] ?? null]) ?>
     <div class="min-w-0 flex-1">
       <h1 class="font-display text-xl font-semibold"><a href="<?= e(url('/jobs/' . $application['job_id'])) ?>" class="hover:text-primary"><?= e($application['job_title']) ?></a></h1>
       <p class="text-sm text-ink-muted-80"><?= e($application['company_name']) ?> · Nộp ngày <?= e(format_date($application['created_at'])) ?></p>

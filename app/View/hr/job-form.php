@@ -17,9 +17,7 @@ $selects = [
     'employment_type' => ['Hình thức', Job::EMPLOYMENT_TYPES],
 ];
 ?>
-<div class="mx-auto w-full max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<div class="mx-auto w-full max-w-4xl space-y-6">
     <div class="flex items-center justify-between">
         <div>
             <h1 class="font-display text-2xl font-semibold tracking-tight"><?= e($title) ?></h1>

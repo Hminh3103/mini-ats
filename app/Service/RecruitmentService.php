@@ -7,7 +7,6 @@ namespace App\Service;
 use App\Model\Application;
 use App\Model\ApplicationStatusHistory;
 use App\Model\Interview;
-use App\Model\Recruitment;
 use Core\Database;
 use Core\Storage;
 
@@ -24,7 +23,7 @@ final class RecruitmentService
     public const TEXT_MAX = 2000;
 
     public function __construct(
-        private readonly Recruitment $recruitment = new Recruitment(),
+        private readonly Application $applications = new Application(),
         private readonly ApplicationStatusHistory $histories = new ApplicationStatusHistory(),
         private readonly Interview $interviews = new Interview(),
         private readonly NotificationService $notifier = new NotificationService(),
@@ -34,13 +33,13 @@ final class RecruitmentService
     public function list(int $companyId, string $status, int $page, int $jobId = 0, string $q = ''): array
     {
         $status = array_key_exists($status, Application::STATUS_LABELS) ? $status : null;
-        $counts = $this->recruitment->countByStatus($companyId, $jobId, $q = mb_substr($q, 0, 100));
+        $counts = $this->applications->countByStatusForCompany($companyId, $jobId, $q = mb_substr($q, 0, 100));
         $total = $status === null ? array_sum($counts) : ($counts[$status] ?? 0);
         $pages = max(1, (int) ceil($total / self::PER_PAGE));
         $page = min(max(1, $page), $pages);
 
         return [
-            'items' => $this->recruitment->listApplications($companyId, $status, $jobId, $q, self::PER_PAGE, ($page - 1) * self::PER_PAGE),
+            'items' => $this->applications->listForCompany($companyId, $status, $jobId, $q, self::PER_PAGE, ($page - 1) * self::PER_PAGE),
             'counts' => $counts,
             'status' => $status,
             'page' => $page,
@@ -50,9 +49,19 @@ final class RecruitmentService
         ];
     }
 
+    public function companyInterviews(int $companyId, string $status): array
+    {
+        return $this->interviews->listForCompany($companyId, array_key_exists($status, Interview::STATUS_LABELS) ? $status : null);
+    }
+
+    public function candidateInterviews(int $candidateId): array
+    {
+        return $this->interviews->listForCandidate($candidateId);
+    }
+
     public function detail(int $applicationId, int $companyId): ?array
     {
-        $application = $this->recruitment->findApplication($applicationId, $companyId);
+        $application = $this->applications->findForCompany($applicationId, $companyId);
         if ($application === null) {
             return null;
         }
@@ -66,7 +75,7 @@ final class RecruitmentService
 
     public function submittedCv(int $applicationId, int $companyId): ?array
     {
-        $application = $this->recruitment->findApplication($applicationId, $companyId);
+        $application = $this->applications->findForCompany($applicationId, $companyId);
 
         return $application !== null && Storage::exists($application['cv_file_path']) ? $application : null;
     }
@@ -140,12 +149,12 @@ final class RecruitmentService
             if (!in_array($application['status'], self::SCHEDULABLE, true)) {
                 throw new ServiceException('Chỉ đặt lịch cho hồ sơ đang xem xét hoặc đang phỏng vấn.');
             }
-            if ($this->recruitment->hasScheduledInterview($applicationId)) {
+            if ($this->interviews->hasScheduled($applicationId)) {
                 throw new ServiceException('Hồ sơ đang có lịch chưa hoàn thành.');
             }
-            $this->recruitment->createInterview($data + [
+            $this->interviews->create($data + [
                 'application_id' => $applicationId,
-                'round_no' => $this->recruitment->nextRound($applicationId),
+                'round_no' => $this->interviews->nextRound($applicationId),
                 'created_by' => $userId,
             ]);
             if ($application['status'] !== 'interview') {
@@ -171,7 +180,7 @@ final class RecruitmentService
 
         Database::transaction(function () use ($applicationId, $companyId, $interviewId, $result, $feedback): void {
             $this->lockOrFail($applicationId, $companyId);
-            if (!$this->recruitment->completeInterview($interviewId, $applicationId, $result, $feedback ?: null)) {
+            if (!$this->interviews->complete($interviewId, $applicationId, $result, $feedback ?: null)) {
                 throw new ServiceException('Lịch phỏng vấn không còn ở trạng thái đã lên lịch.');
             }
         });
@@ -187,7 +196,7 @@ final class RecruitmentService
         Database::transaction(function () use ($applicationId, $companyId, $interviewId, $data): void {
             $application = $this->lockOrFail($applicationId, $companyId);
             $this->scheduledOrFail($interviewId, $applicationId);
-            $this->recruitment->reschedule($interviewId, $data);
+            $this->interviews->reschedule($interviewId, $data);
             $this->tell($application, 'interview_rescheduled', 'Lịch phỏng vấn đã thay đổi',
                 "Lịch phỏng vấn vị trí {$application['job_title']} được đổi sang " . format_datetime($data['scheduled_at']) . '.');
         });
@@ -198,7 +207,7 @@ final class RecruitmentService
         Database::transaction(function () use ($applicationId, $companyId, $interviewId): void {
             $application = $this->lockOrFail($applicationId, $companyId);
             $this->scheduledOrFail($interviewId, $applicationId);
-            $this->recruitment->cancelInterview($interviewId);
+            $this->interviews->cancel($interviewId);
             $this->tell($application, 'interview_cancelled', 'Lịch phỏng vấn đã hủy',
                 "Lịch phỏng vấn vị trí {$application['job_title']} đã bị hủy.");
         });
@@ -206,7 +215,7 @@ final class RecruitmentService
 
     private function scheduledOrFail(int $interviewId, int $applicationId): void
     {
-        if (($this->recruitment->findInterview($interviewId, $applicationId)['status'] ?? null) !== 'scheduled') {
+        if (($this->interviews->findForApplication($interviewId, $applicationId)['status'] ?? null) !== 'scheduled') {
             throw new ServiceException('Lịch phỏng vấn không còn ở trạng thái đã lên lịch.');
         }
     }
@@ -219,14 +228,14 @@ final class RecruitmentService
 
     private function lockOrFail(int $applicationId, int $companyId): array
     {
-        return $this->recruitment->lockApplication($applicationId, $companyId)
+        return $this->applications->lockForCompany($applicationId, $companyId)
             ?? throw new ServiceException('Không tìm thấy hồ sơ ứng tuyển.');
     }
 
     private function moveTo(array $application, string $to, int $userId): void
     {
         $id = (int) $application['id'];
-        $this->recruitment->setStatus($id, $to);
+        $this->applications->setStatus($id, $to);
         // Ứng viên đọc được lịch sử nên không ghi nhận xét nội bộ vào đây.
         $this->histories->add($id, $application['status'], $to, $userId);
         $this->notifier->notify(

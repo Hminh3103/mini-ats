@@ -7,9 +7,7 @@ $badges = [
     'closed' => 'bg-gray-200 text-gray-700 ring-gray-300',
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<div class="mx-auto w-full max-w-6xl space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
             <h1 class="font-display text-2xl font-semibold tracking-tight">Tin tuyển dụng</h1>

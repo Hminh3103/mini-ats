@@ -7,9 +7,7 @@ $fields = [
     'password_confirmation' => ['Nhập lại mật khẩu', 'password'],
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<div class="mx-auto w-full max-w-6xl space-y-6">
     <div>
         <h1 class="font-display text-2xl font-semibold tracking-tight">Tài khoản HR</h1>
         <p class="mt-1 text-sm text-ink-muted-48">Quản lý và cấp tài khoản cho nhân viên tuyển dụng thuộc công ty.</p>

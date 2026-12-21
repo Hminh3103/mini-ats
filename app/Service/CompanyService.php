@@ -4,66 +4,23 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Model\Management;
+use App\Model\Company;
 use App\Model\User;
 use PDOException;
 
+/** Tài khoản HR của công ty và việc Admin duyệt công ty. Hồ sơ công ty nằm ở CompanyProfileService. */
 final class CompanyService
 {
-    public const FIELDS = [
-        'name' => 150, 'email' => 190, 'phone' => 30, 'website' => 255, 'address' => 255,
-        'industry' => 100, 'company_size' => 50, 'description' => 5000,
-    ];
-
     public function __construct(
-        private readonly Management $data = new Management(),
+        private readonly Company $companies = new Company(),
         private readonly User $users = new User(),
         private readonly NotificationService $notifier = new NotificationService(),
     ) {
     }
 
-    public function profile(int $companyId): array
-    {
-        return $this->data->company($companyId) ?? throw new ServiceException('Không tìm thấy công ty.');
-    }
-
-    /** @return array{0: array<string, string>, 1: array} */
-    public static function validateProfile(array $input): array
-    {
-        $errors = [];
-        $d = [];
-        foreach (self::FIELDS as $key => $max) {
-            $value = is_string($input[$key] ?? null) ? trim($input[$key]) : '';
-            if (mb_strlen($value) > $max) {
-                $errors[$key] = "Tối đa $max ký tự.";
-            }
-            $d[$key] = $value !== '' ? $value : null;
-        }
-        if ($d['name'] === null) {
-            $errors['name'] = 'Vui lòng nhập tên công ty.';
-        }
-        if ($d['email'] !== null && filter_var($d['email'], FILTER_VALIDATE_EMAIL) === false) {
-            $errors['email'] = 'Email không hợp lệ.';
-        }
-        if ($d['website'] !== null && !preg_match('#^https?://[^\s]+$#i', $d['website'])) {
-            $errors['website'] = 'Website phải bắt đầu bằng http:// hoặc https://.';
-        }
-
-        return [$errors, $d];
-    }
-
-    public function updateProfile(int $companyId, array $input): void
-    {
-        [$errors, $d] = self::validateProfile($input);
-        if ($errors) {
-            throw new ValidationException($errors);
-        }
-        $this->data->updateCompany($companyId, $d);
-    }
-
     public function hrList(int $companyId): array
     {
-        return $this->data->hrList($companyId);
+        return $this->users->listHrOfCompany($companyId);
     }
 
     public function createHr(int $companyId, array $input): void
@@ -103,14 +60,19 @@ final class CompanyService
 
     public function setHrStatus(int $hrId, int $companyId, string $status): void
     {
-        if (!in_array($status, ['active', 'locked'], true) || !$this->data->setHrStatus($hrId, $companyId, $status)) {
+        if (!in_array($status, ['active', 'locked'], true) || !$this->users->setHrStatus($hrId, $companyId, $status)) {
             throw new ServiceException('Không đổi được trạng thái tài khoản này.');
         }
     }
 
     public function companies(string $status): array
     {
-        return $this->data->companies(in_array($status, ['pending', 'active', 'suspended'], true) ? $status : null);
+        return $this->companies->listForAdmin(in_array($status, ['pending', 'active', 'suspended'], true) ? $status : null);
+    }
+
+    public function pendingCount(): int
+    {
+        return $this->companies->countByStatus('pending');
     }
 
     /** approve: pending -> active; suspend: active -> suspended; restore: suspended -> active. */
@@ -121,7 +83,7 @@ final class CompanyService
             'suspend' => ['active', 'suspended'],
             'restore' => ['suspended', 'active'],
         ][$action] ?? [null, null];
-        if ($from === null || !$this->data->setCompanyStatus($companyId, $from, $to, $adminId)) {
+        if ($from === null || !$this->companies->changeStatus($companyId, $from, $to, $adminId)) {
             throw new ServiceException('Không thực hiện được thao tác này với công ty.');
         }
         if ($to === 'active') {

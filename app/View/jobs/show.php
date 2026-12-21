@@ -44,10 +44,10 @@ $isGuest = !Auth::check();
     <div class="space-y-6">
       <section class="card p-6">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-divider-soft bg-surface-pearl font-display text-2xl font-semibold text-primary"><?= e(initial($job['company_name'])) ?></div>
+          <?= \Core\View::partial('partials/company-logo', ['class' => 'flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-divider-soft bg-surface-pearl font-display text-2xl font-semibold text-primary', 'name' => $job['company_name'], 'companyId' => $job['company_id'] ?? null, 'logoPath' => $job['company_logo'] ?? null]) ?>
           <div class="min-w-0 flex-1">
             <h1 class="font-display text-2xl font-semibold tracking-tight"><?= e($job['title']) ?></h1>
-            <p class="mt-1 text-sm text-ink-muted-80"><?= e($job['company_name']) ?></p>
+            <p class="mt-1 text-sm text-ink-muted-80"><a href="<?= e(url('/companies/' . $job['company_id'])) ?>" class="hover:text-primary"><?= e($job['company_name']) ?></a></p>
             <p class="mt-2 text-xs text-ink-muted-48">
               Đăng ngày <?= e(format_date($job['published_at'] ?? $job['created_at'])) ?>
               <?= $job['department'] ? ' · ' . e($job['department']) : '' ?>
@@ -96,13 +96,13 @@ $isGuest = !Auth::check();
     <aside class="space-y-6">
       <section class="card p-5">
         <h2 class="font-semibold">Về công ty</h2>
-        <p class="mt-1 text-sm font-medium"><?= e($job['company_name']) ?></p>
+        <p class="mt-1 text-sm font-medium"><a href="<?= e(url('/companies/' . $job['company_id'])) ?>" class="hover:text-primary"><?= e($job['company_name']) ?></a></p>
         <?php if ($job['company_description']): ?>
           <p class="mt-2 text-sm text-ink-muted-80"><?= nl2br(e($job['company_description'])) ?></p>
         <?php endif; ?>
         <dl class="mt-4 space-y-2 text-sm">
           <?php if ($job['company_size']): ?>
-            <div class="flex gap-2"><dt class="text-ink-muted-48"><?= icon('users') ?><span class="sr-only">Quy mô</span></dt><dd><?= e($job['company_size']) ?> nhân viên</dd></div>
+            <div class="flex gap-2"><dt class="text-ink-muted-48"><?= icon('users') ?><span class="sr-only">Quy mô</span></dt><dd><?= e($job['company_size']) ?></dd></div>
           <?php endif; ?>
           <?php if ($job['company_address']): ?>
             <div class="flex gap-2"><dt class="text-ink-muted-48"><?= icon('pin') ?><span class="sr-only">Địa chỉ</span></dt><dd><?= e($job['company_address']) ?></dd></div>

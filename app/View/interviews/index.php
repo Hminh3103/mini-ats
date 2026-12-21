@@ -7,9 +7,8 @@ $badges = [
     'cancelled' => 'bg-red-50 text-red-700 ring-red-200',
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<?php // Ứng viên dùng layouts/main (không có khung lề sẵn) nên view tự thêm lề. ?>
+<div class="mx-auto w-full max-w-6xl space-y-5 <?= empty($inDashboard) ? 'px-4 py-8' : '' ?>">
     <div>
         <h1 class="font-display text-2xl font-semibold tracking-tight"><?= e($title) ?></h1>
         <p class="mt-1 text-sm text-ink-muted-48">Theo dõi lịch phỏng vấn, hình thức và địa điểm.</p>

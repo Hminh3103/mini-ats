@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Model\AdminJob;
+use App\Model\Job;
 
 final class AdminJobService
 {
@@ -12,7 +12,7 @@ final class AdminJobService
     public const STATUS_LABELS = ['open' => 'Đang tuyển', 'expired' => 'Hết hạn', 'closed' => 'Đã đóng'];
 
     public function __construct(
-        private readonly AdminJob $jobs = new AdminJob(),
+        private readonly Job $jobs = new Job(),
         private readonly NotificationService $notifier = new NotificationService(),
     ) {
     }
@@ -22,27 +22,27 @@ final class AdminJobService
         $q = mb_substr($q, 0, 100);
         $status = array_key_exists($status, self::STATUS_LABELS) ? $status : '';
         $page = min(max(1, $page), 100000);
-        $result = $this->jobs->search($q, $companyId, $status, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
+        $result = $this->jobs->searchPublished($q, $companyId, $status, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
         $pages = max(1, (int) ceil($result['total'] / self::PER_PAGE));
         if ($page > $pages) {
             $page = $pages;
-            $result = $this->jobs->search($q, $companyId, $status, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
+            $result = $this->jobs->searchPublished($q, $companyId, $status, self::PER_PAGE, ($page - 1) * self::PER_PAGE);
         }
 
         return $result + [
             'page' => $page, 'pages' => $pages, 'q' => $q, 'companyId' => $companyId,
-            'status' => $status, 'companies' => $this->jobs->companies(),
+            'status' => $status, 'companies' => $this->jobs->companiesWithPublished(),
         ];
     }
 
     public function find(int $id): ?array
     {
-        return $this->jobs->find($id);
+        return $this->jobs->findPublished($id);
     }
 
     public function close(int $id): void
     {
-        $job = $this->jobs->find($id);
+        $job = $this->jobs->findPublished($id);
         if ($job === null || !$this->jobs->close($id)) {
             throw new ServiceException('Tin không tồn tại hoặc đã đóng.');
         }

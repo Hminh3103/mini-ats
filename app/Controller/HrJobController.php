@@ -21,7 +21,7 @@ final class HrJobController extends ManageController
     {
         $status = $request->query('status');
 
-        return $this->view('manage/jobs', [
+        return $this->page('hr/jobs-index', [
             'title' => 'Tin tuyển dụng', 'status' => $status, 'jobs' => $this->jobs->list($this->companyId(), $status),
         ]);
     }
@@ -54,7 +54,7 @@ final class HrJobController extends ManageController
 
     private function form(?array $job): Response
     {
-        return $this->view('manage/job-form', [
+        return $this->page('hr/job-form', [
             'title' => $job ? 'Sửa tin' : 'Tạo tin', 'job' => $job, 'categories' => $this->jobs->categories(),
         ]);
     }

@@ -8,7 +8,7 @@ $badges = [
 ];
 $link = static fn (int $p): string => url('/admin/jobs', ['q' => $q, 'company' => $companyId ?: null, 'status' => $status, 'page' => $p]);
 ?>
-<div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+<div class="mx-auto w-full max-w-6xl">
     <div class="mb-6">
         <h1 class="font-display text-2xl font-semibold tracking-tight">Giám sát tin tuyển dụng</h1>
         <p class="mt-1 text-sm text-ink-muted-48">Tin tuyển dụng của tất cả công ty. Admin chỉ đóng tin vi phạm, không chỉnh sửa nội dung thay HR.</p>
