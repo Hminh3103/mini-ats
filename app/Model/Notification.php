@@ -13,4 +13,28 @@ final class Notification extends Model
             [$userId, $type, mb_substr($title, 0, 150), mb_substr($message, 0, 500), $link],
         );
     }
+
+    public function listForUser(int $userId): array
+    {
+        return $this->fetchAll('SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC LIMIT 50', [$userId]);
+    }
+
+    public function countUnread(int $userId): int
+    {
+        return (int) $this->fetchValue('SELECT COUNT(*) FROM notifications WHERE user_id = ? AND read_at IS NULL', [$userId]);
+    }
+
+    public function findForUser(int $id, int $userId): ?array
+    {
+        return $this->fetch('SELECT * FROM notifications WHERE id = ? AND user_id = ?', [$id, $userId]);
+    }
+
+    /** Không truyền $id thì đánh dấu tất cả thông báo chưa đọc của người dùng. */
+    public function markRead(int $userId, ?int $id = null): void
+    {
+        $this->execute(
+            'UPDATE notifications SET read_at = NOW() WHERE user_id = ? AND read_at IS NULL' . ($id !== null ? ' AND id = ?' : ''),
+            $id !== null ? [$userId, $id] : [$userId],
+        );
+    }
 }

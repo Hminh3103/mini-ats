@@ -1,6 +1,5 @@
-<div class="mx-auto w-full max-w-4xl space-y-5 px-4 py-6 sm:px-6 sm:py-8">
-    <?= \Core\View::partial('partials/manage-nav') ?>
-
+<?php // Ứng viên dùng layouts/main (không có khung lề sẵn) nên view tự thêm lề. ?>
+<div class="mx-auto w-full max-w-4xl space-y-5 <?= empty($inDashboard) ? 'px-4 py-8' : '' ?>">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="font-display text-2xl font-semibold tracking-tight">Thông báo</h1>

@@ -7,6 +7,8 @@ namespace App\Controller;
 use App\Service\AuthService;
 use App\Service\CompanyProfileService;
 use App\Service\CompanyService;
+use App\Service\JobSearchService;
+use Core\Auth;
 use Core\HttpException;
 use Core\Request;
 use Core\Response;
@@ -17,7 +19,20 @@ final class CompanyController extends ManageController
     public function __construct(
         private readonly CompanyProfileService $profiles = new CompanyProfileService(),
         private readonly CompanyService $companies = new CompanyService(),
+        private readonly JobSearchService $search = new JobSearchService(),
     ) {
+    }
+
+    /** Trang công ty công khai; công ty chưa duyệt hoặc bị khóa trả về 404 như tin không tồn tại. */
+    public function show(Request $request): Response
+    {
+        $candidateId = Auth::hasRole('candidate') ? $this->userId() : null;
+        $page = $this->search->companyPage($this->intParam($request), $candidateId);
+        if ($page === null) {
+            throw new HttpException(404);
+        }
+
+        return $this->view('companies/show', $page + ['title' => $page['company']['name']]);
     }
 
     public function showProfile(Request $request): Response
@@ -27,13 +42,13 @@ final class CompanyController extends ManageController
             throw new HttpException(404);
         }
 
-        return $this->view('company/profile', [
+        return $this->page('company/profile', [
             'title' => 'Hồ sơ công ty',
             'company' => $company,
             'industries' => AuthService::INDUSTRIES,
             'sizes' => CompanyProfileService::COMPANY_SIZES,
             'logoMaxBytes' => CompanyProfileService::logoMaxBytes(),
-        ], 'layouts/dashboard');
+        ]);
     }
 
     public function updateProfile(Request $request): Response
@@ -64,7 +79,7 @@ final class CompanyController extends ManageController
 
     public function hr(Request $request): Response
     {
-        return $this->view('manage/hr', ['title' => 'Tài khoản HR', 'accounts' => $this->companies->hrList($this->companyId())]);
+        return $this->page('company/hr-index', ['title' => 'Tài khoản HR', 'accounts' => $this->companies->hrList($this->companyId())]);
     }
 
     public function createHr(Request $request): Response
@@ -83,7 +98,7 @@ final class CompanyController extends ManageController
     {
         $status = $request->query('status');
 
-        return $this->view('manage/admin-companies', [
+        return $this->page('admin/companies', [
             'title' => 'Duyệt công ty', 'status' => $status, 'companies' => $this->companies->companies($status),
         ]);
     }

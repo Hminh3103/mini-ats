@@ -35,6 +35,16 @@ final class Application extends Model
         );
     }
 
+    public function countAll(): int
+    {
+        return (int) $this->fetchValue('SELECT COUNT(*) FROM applications');
+    }
+
+    public function countSince(int $days): int
+    {
+        return (int) $this->fetchValue('SELECT COUNT(*) FROM applications WHERE created_at >= NOW() - INTERVAL ? DAY', [$days]);
+    }
+
     public function findIdByJobAndCandidate(int $jobId, int $candidateId): ?int
     {
         $id = $this->fetchValue('SELECT id FROM applications WHERE job_id = ? AND candidate_id = ?', [$jobId, $candidateId]);
@@ -129,5 +139,91 @@ final class Application extends Model
     public function isCvFileReferenced(string $filePath): bool
     {
         return $this->fetchValue('SELECT 1 FROM applications WHERE cv_file_path = ? LIMIT 1', [$filePath]) !== null;
+    }
+
+    /** Phía nhà tuyển dụng: mọi truy vấn hồ sơ đều lọc theo company_id của tin. */
+    public function listForCompany(int $companyId, ?string $status, int $jobId, string $q, int $limit, int $offset): array
+    {
+        $params = ['company' => $companyId, 'limit' => $limit, 'offset' => $offset];
+        if ($status !== null) {
+            $params['status'] = $status;
+        }
+        [$extra, $more] = self::companySearch($jobId, $q);
+        $params += $more;
+        $stmt = $this->db()->prepare(
+            'SELECT a.id, a.status, a.created_at, j.title AS job_title, u.full_name, u.email
+             FROM applications a
+             JOIN jobs j ON j.id = a.job_id
+             JOIN users u ON u.id = a.candidate_id
+             WHERE j.company_id = :company' . ($status !== null ? ' AND a.status = :status' : '') . $extra . '
+             ORDER BY a.created_at DESC, a.id DESC
+             LIMIT :limit OFFSET :offset',
+        );
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value, is_int($value) ? \PDO::PARAM_INT : \PDO::PARAM_STR);
+        }
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    /** @return array<string, int> */
+    public function countByStatusForCompany(int $companyId, int $jobId = 0, string $q = ''): array
+    {
+        [$extra, $more] = self::companySearch($jobId, $q);
+        $rows = $this->fetchAll(
+            'SELECT a.status, COUNT(*) AS total FROM applications a JOIN jobs j ON j.id = a.job_id
+             JOIN users u ON u.id = a.candidate_id
+             WHERE j.company_id = :company' . $extra . ' GROUP BY a.status',
+            ['company' => $companyId] + $more,
+        );
+
+        return array_map('intval', array_column($rows, 'total', 'status'));
+    }
+
+    /** @return array{0: string, 1: array} */
+    private static function companySearch(int $jobId, string $q): array
+    {
+        $sql = '';
+        $params = [];
+        if ($jobId > 0) {
+            $sql .= ' AND a.job_id = :job';
+            $params['job'] = $jobId;
+        }
+        if ($q !== '') {
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $sql .= ' AND (u.full_name LIKE :q1 OR u.email LIKE :q2)';
+            $params += ['q1' => $like, 'q2' => $like];
+        }
+
+        return [$sql, $params];
+    }
+
+    public function findForCompany(int $id, int $companyId): ?array
+    {
+        return $this->fetch(
+            'SELECT a.*, j.title AS job_title, u.full_name, u.email, u.phone
+             FROM applications a
+             JOIN jobs j ON j.id = a.job_id
+             JOIN users u ON u.id = a.candidate_id
+             WHERE a.id = ? AND j.company_id = ?',
+            [$id, $companyId],
+        );
+    }
+
+    /** Khóa hồ sơ (gọi trong transaction) để không đụng với lúc ứng viên rút. */
+    public function lockForCompany(int $id, int $companyId): ?array
+    {
+        return $this->fetch(
+            'SELECT a.id, a.status, a.candidate_id, j.title AS job_title
+             FROM applications a JOIN jobs j ON j.id = a.job_id
+             WHERE a.id = ? AND j.company_id = ? FOR UPDATE',
+            [$id, $companyId],
+        );
+    }
+
+    public function setStatus(int $id, string $status): void
+    {
+        $this->execute('UPDATE applications SET status = ?, status_changed_at = NOW() WHERE id = ?', [$status, $id]);
     }
 }

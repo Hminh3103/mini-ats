@@ -28,4 +28,28 @@ final class NotificationService
             $this->notifications->create($userId, $type, $title, $message, $link);
         }
     }
+
+    public function listForUser(int $userId): array
+    {
+        return $this->notifications->listForUser($userId);
+    }
+
+    public function unreadCount(int $userId): int
+    {
+        return $this->notifications->countUnread($userId);
+    }
+
+    /** Đánh dấu đã đọc; trả về đường dẫn của thông báo. */
+    public function open(int $id, int $userId): string
+    {
+        $item = $this->notifications->findForUser($id, $userId) ?? throw new ServiceException('Không tìm thấy thông báo.');
+        $this->notifications->markRead($userId, $id);
+
+        return $item['link'] ?? '';
+    }
+
+    public function readAll(int $userId): void
+    {
+        $this->notifications->markRead($userId);
+    }
 }

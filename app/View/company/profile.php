@@ -20,6 +20,10 @@ $logoHint = 'PNG, JPG, WEBP · tối đa ' . format_bytes($logoMaxBytes);
     <h1 class="font-display text-2xl font-semibold tracking-tight">Hồ sơ công ty</h1>
     <p class="mt-1 text-sm text-ink-muted-48">Thông tin hiển thị trên trang công ty và các tin tuyển dụng.</p>
   </div>
+  <?php // Trang công khai chỉ mở được khi công ty đã được duyệt, các trạng thái khác sẽ ra 404. ?>
+  <?php if ($company['status'] === 'active'): ?>
+    <a href="<?= e(url('/companies/' . $company['id'])) ?>" target="_blank" class="btn btn-secondary"><?= icon('eye') ?>Xem trang công khai</a>
+  <?php endif; ?>
 </div>
 
 <form action="<?= e(url('/company/profile')) ?>" method="post" enctype="multipart/form-data" class="grid gap-6 xl:grid-cols-[280px_1fr]">

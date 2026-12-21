@@ -14,21 +14,9 @@ use Core\Response;
  */
 final class PreviewController extends Controller
 {
-
     /** Đường dẫn => tệp HTML trong app/View và vai trò được xem (null = công khai). */
     public const PAGES = [
         '/screens' => ['file' => 'screens.html', 'roles' => null],
-        '/companies/detail' => ['file' => 'companies/show.html', 'roles' => null],
-
-        '/candidate/profile' => ['file' => 'candidate/profile.html', 'roles' => ['candidate']],
-
-        '/company/dashboard' => ['file' => 'company/dashboard.html', 'roles' => ['company']],
-        '/company/hr' => ['file' => 'company/hr-index.html', 'roles' => ['company']],
-        '/company/hr/create' => ['file' => 'company/hr-create.html', 'roles' => ['company']],
-
-
-        '/admin/dashboard' => ['file' => 'admin/dashboard.html', 'roles' => ['admin']],
-        '/admin/users' => ['file' => 'admin/users.html', 'roles' => ['admin']],
     ];
 
     public function show(Request $request): Response

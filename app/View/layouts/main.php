@@ -31,6 +31,12 @@ $menu = match ($role) {
     ],
     default => [],
 };
+// Số thông báo chưa đọc cho chuông trên header; lỗi DB không được làm hỏng cả trang.
+try {
+    $unreadNotifications = $user !== null ? (new \App\Service\NotificationService())->unreadCount((int) $user['id']) : 0;
+} catch (Throwable) {
+    $unreadNotifications = 0;
+}
 $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài khoản công ty', 'admin' => 'Quản trị viên'];
 ?>
 <!doctype html>
@@ -70,6 +76,14 @@ $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài kh
           <a href="<?= e(url('/register')) ?>" class="hidden text-sm text-ink-muted-80 hover:text-primary sm:inline">Đăng ký</a>
           <a href="<?= e(url('/login')) ?>" class="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white transition hover:bg-primary-focus">Đăng nhập</a>
         <?php else: ?>
+          <?php $bellLabel = 'Thông báo' . ($unreadNotifications > 0 ? ' (' . $unreadNotifications . ' chưa đọc)' : ''); ?>
+          <a href="<?= e(url('/notifications')) ?>" aria-label="<?= e($bellLabel) ?>" <?= $path === '/notifications' ? 'aria-current="page"' : '' ?>
+             class="relative rounded-full p-2 hover:bg-canvas-parchment <?= $path === '/notifications' ? 'text-primary' : 'text-ink-muted-80 hover:text-ink' ?>">
+            <?= icon('bell', 'h-5 w-5') ?>
+            <?php if ($unreadNotifications > 0): ?>
+              <span class="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white" aria-hidden="true"><?= $unreadNotifications > 99 ? '99+' : $unreadNotifications ?></span>
+            <?php endif; ?>
+          </a>
           <div class="relative" data-menu>
             <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
                     aria-label="Mở menu tài khoản"
@@ -89,6 +103,9 @@ $roleLabels = ['candidate' => 'Ứng viên', 'hr' => 'HR', 'company' => 'Tài kh
                   <a role="menuitem" href="<?= e(url($href)) ?>" <?= $current ? 'aria-current="page"' : '' ?>
                      class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-canvas-parchment focus:bg-canvas-parchment focus:outline-none <?= $current ? 'font-semibold text-primary' : 'text-ink-muted-80 hover:text-ink' ?>">
                     <?= icon($menuIcon) ?><span class="flex-1"><?= e($label) ?></span>
+                    <?php if ($href === '/notifications' && $unreadNotifications > 0): ?>
+                      <span class="rounded-full bg-red-600 px-1.5 text-[10px] font-semibold text-white"><?= $unreadNotifications > 99 ? '99+' : $unreadNotifications ?></span>
+                    <?php endif; ?>
                   </a>
                 <?php endforeach; ?>
               <?php endforeach; ?>

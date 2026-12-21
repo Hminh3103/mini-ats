@@ -24,14 +24,14 @@ final class AdminJobController extends ManageController
             (int) $request->query('page', '1'),
         );
 
-        return $this->view('manage/admin-jobs', $result + ['title' => 'Giám sát tin tuyển dụng']);
+        return $this->page('admin/jobs', $result + ['title' => 'Giám sát tin tuyển dụng']);
     }
 
     public function show(Request $request): Response
     {
         $job = $this->jobs->find($this->intParam($request)) ?? throw new HttpException(404);
 
-        return $this->view('manage/admin-job', ['title' => $job['title'], 'job' => $job]);
+        return $this->page('admin/job-show', ['title' => $job['title'], 'job' => $job]);
     }
 
     public function close(Request $request): Response

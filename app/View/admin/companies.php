@@ -11,7 +11,7 @@ $actions = [
     'suspended' => ['restore', 'Mở lại', 'btn-ghost'],
 ];
 ?>
-<div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+<div class="mx-auto w-full max-w-6xl">
     <div class="mb-6">
         <h1 class="font-display text-2xl font-semibold tracking-tight">Quản lý công ty</h1>
         <p class="mt-1 text-sm text-ink-muted-48">Xác minh công ty mới đăng ký và tạm ngừng công ty vi phạm.</p>
@@ -65,7 +65,11 @@ $actions = [
                                     <?= e($initial) ?>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="truncate font-medium"><?= e($c['name']) ?></p>
+                                    <?php if ($c['status'] === 'active'): ?>
+                                        <a href="<?= e(url('/companies/' . $c['id'])) ?>" target="_blank" class="block truncate font-medium hover:text-primary"><?= e($c['name']) ?></a>
+                                    <?php else: ?>
+                                        <p class="truncate font-medium"><?= e($c['name']) ?></p>
+                                    <?php endif; ?>
                                     <p class="truncate text-xs text-ink-muted-48"><?= e($c['owner_email']) ?></p>
                                 </div>
                             </div>

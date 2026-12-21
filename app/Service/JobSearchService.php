@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Model\Application;
+use App\Model\Company;
 use App\Model\FavoriteJob;
 use App\Model\Job;
 use App\Model\JobCategory;
@@ -20,6 +21,7 @@ final class JobSearchService
         private readonly JobCategory $categories = new JobCategory(),
         private readonly FavoriteJob $favorites = new FavoriteJob(),
         private readonly Application $applications = new Application(),
+        private readonly Company $companies = new Company(),
     ) {
     }
 
@@ -110,6 +112,27 @@ final class JobSearchService
     public function locations(): array
     {
         return $this->jobs->visibleLocations();
+    }
+
+    /**
+     * Trang công ty công khai: thông tin công ty kèm các tin đang tuyển;
+     * với ứng viên đánh dấu thêm tin đã nộp hồ sơ.
+     *
+     * @return array{company: array, jobs: array, applied: array}|null
+     */
+    public function companyPage(int $companyId, ?int $candidateId = null): ?array
+    {
+        $company = $this->companies->findActive($companyId);
+        if ($company === null) {
+            return null;
+        }
+        $jobs = $this->jobs->visibleForCompany($companyId);
+
+        return [
+            'company' => $company,
+            'jobs' => $jobs,
+            'applied' => $candidateId ? $this->applications->appliedJobIds($candidateId, array_column($jobs, 'id')) : [],
+        ];
     }
 
     /** Chi tiết tin công khai (tăng lượt xem) kèm trạng thái lưu/nộp của ứng viên. */

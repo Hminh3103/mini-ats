@@ -1,6 +1,5 @@
 <?php use App\Model\Application; ?>
-<div class="mx-auto max-w-5xl space-y-4 p-4">
-    <?= \Core\View::partial('partials/manage-nav') ?>
+<div class="mx-auto max-w-5xl space-y-4">
     <h1 class="text-2xl font-semibold">Hồ sơ ứng tuyển</h1>
 
     <form class="flex flex-wrap gap-2" method="get" action="<?= e(url('/hr/applications')) ?>">

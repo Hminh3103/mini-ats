@@ -6,26 +6,25 @@ namespace App\Service;
 
 use App\Model\Job;
 use App\Model\JobCategory;
-use App\Model\Management;
 
 final class JobManageService
 {
     public const STATUS_LABELS = ['draft' => 'Bản nháp', 'open' => 'Đang tuyển', 'closed' => 'Đã đóng'];
 
     public function __construct(
-        private readonly Management $data = new Management(),
+        private readonly Job $jobs = new Job(),
         private readonly JobCategory $categories = new JobCategory(),
     ) {
     }
 
     public function list(int $companyId, string $status): array
     {
-        return $this->data->jobs($companyId, array_key_exists($status, self::STATUS_LABELS) ? $status : null);
+        return $this->jobs->listForCompany($companyId, array_key_exists($status, self::STATUS_LABELS) ? $status : null);
     }
 
     public function find(int $id, int $companyId): ?array
     {
-        return $this->data->job($id, $companyId);
+        return $this->jobs->findForCompany($id, $companyId);
     }
 
     public function categories(): array
@@ -118,9 +117,9 @@ final class JobManageService
             throw new ValidationException($errors);
         }
         if ($id === null) {
-            return $this->data->createJob($d + ['company_id' => $companyId, 'created_by' => $userId]);
+            return $this->jobs->create($d + ['company_id' => $companyId, 'created_by' => $userId]);
         }
-        $this->data->updateJob($id, $companyId, $d);
+        $this->jobs->updateForCompany($id, $companyId, $d);
 
         return $id;
     }
@@ -133,13 +132,13 @@ final class JobManageService
             if ($errors) {
                 throw new ServiceException(implode(' ', $errors));
             }
-            $this->data->publishJob($id);
+            $this->jobs->publish($id);
 
             return;
         }
         $done = match ($action) {
-            'close' => $this->data->closeJob($id, $companyId),
-            'delete' => $this->data->deleteDraft($id, $companyId),
+            'close' => $this->jobs->closeForCompany($id, $companyId),
+            'delete' => $this->jobs->deleteDraft($id, $companyId),
             default => false,
         };
         if (!$done) {

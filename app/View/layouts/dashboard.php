@@ -1,6 +1,6 @@
 <?php
 /**
- * Khung trang quản lý (tài khoản công ty): thanh bên trái, header gọn và Flash Message.
+ * Khung trang quản lý cho HR, tài khoản công ty và Admin: thanh bên trái theo vai trò, header gọn và Flash Message.
  * Giữ cùng bố cục với các màn hình quản lý còn là bản xem trước tĩnh.
  *
  * @var string $content
@@ -10,12 +10,34 @@ use Core\Auth;
 use Core\View;
 
 $user = Auth::user();
+$role = $user['role'] ?? null;
 $path = current_path();
-$menu = [
-    ['/company/dashboard', 'home', 'Tổng quan'],
-    ['/company/profile', 'building', 'Hồ sơ công ty'],
-    ['/company/hr', 'users', 'Tài khoản HR'],
+// HR và tài khoản công ty dùng chung các màn hình tuyển dụng dưới /hr; chỉ tài khoản công ty quản lý hồ sơ công ty và HR.
+$recruiting = [
+    ['/hr/jobs', 'briefcase', 'Tin tuyển dụng'],
+    ['/hr/applications', 'inbox', 'Hồ sơ ứng tuyển'],
+    ['/hr/interviews', 'calendar', 'Lịch phỏng vấn'],
+    ['/hr/reports', 'chart', 'Báo cáo'],
+    ['/hr/notifications', 'bell', 'Thông báo'],
 ];
+$menu = match ($role) {
+    'company' => [
+        ['/company/dashboard', 'home', 'Tổng quan'],
+        ...$recruiting,
+        ['/company/profile', 'building', 'Hồ sơ công ty'],
+        ['/company/hr', 'users', 'Tài khoản HR'],
+    ],
+    'hr' => [['/hr/dashboard', 'home', 'Tổng quan'], ...$recruiting],
+    'admin' => [
+        ['/admin/dashboard', 'home', 'Tổng quan'],
+        ['/admin/users', 'users', 'Tài khoản'],
+        ['/admin/companies', 'building', 'Công ty', (int) ($pendingCompanies ?? 0)],
+        ['/admin/jobs', 'briefcase', 'Tin tuyển dụng'],
+    ],
+    default => [],
+};
+$roleLabels = ['hr' => 'HR', 'company' => 'Tài khoản công ty', 'admin' => 'Quản trị viên'];
+$isActive = static fn (string $href): bool => $path === $href || str_starts_with($path, $href . '/');
 ?>
 <!doctype html>
 <html lang="vi">
@@ -33,11 +55,14 @@ $menu = [
         <a href="<?= e(url('/')) ?>"><img src="<?= e(asset('images/Logo-ATS.png')) ?>" alt="Mini ATS - Về trang chủ" class="h-8 w-auto"></a>
         <button type="button" data-sidebar-close aria-label="Đóng menu" class="btn btn-ghost btn-sm lg:hidden"><?= icon('x') ?></button>
       </div>
-      <p class="px-5 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted-48">Tài khoản công ty</p>
+      <p class="px-5 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-ink-muted-48"><?= e($roleLabels[$role] ?? '') ?></p>
       <nav aria-label="Menu quản lý" class="flex-1 space-y-1 overflow-y-auto px-3">
-        <?php foreach ($menu as [$href, $menuIcon, $label]): ?>
-          <a href="<?= e(url($href)) ?>" class="nav-link" <?= $path === $href ? 'aria-current="page"' : '' ?>>
+        <?php foreach ($menu as $item): [$href, $menuIcon, $label] = $item; $badge = $item[3] ?? 0; ?>
+          <a href="<?= e(url($href)) ?>" class="nav-link" <?= $isActive($href) ? 'aria-current="page"' : '' ?>>
             <?= icon($menuIcon, 'h-5 w-5') ?><span class="flex-1"><?= e($label) ?></span>
+            <?php if ($badge > 0): ?>
+              <span class="rounded-full px-1.5 text-[10px] font-semibold text-white bg-amber-500"><?= e((string) $badge) ?></span>
+            <?php endif; ?>
           </a>
         <?php endforeach; ?>
       </nav>
@@ -50,7 +75,7 @@ $menu = [
     <div class="flex min-w-0 flex-1 flex-col">
       <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-hairline bg-canvas/90 px-4 backdrop-blur sm:px-6">
         <button type="button" data-sidebar-open aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false" class="btn btn-ghost btn-sm lg:hidden"><?= icon('menu', 'h-5 w-5') ?></button>
-        <p class="hidden truncate text-sm text-ink-muted-48 sm:block"><?= e($user['company_name'] ?? '') ?></p>
+        <p class="hidden truncate text-sm text-ink-muted-48 sm:block"><?= e($user['company_name'] ?? ($role === 'admin' ? 'Mini ATS — Khu vực quản trị' : '')) ?></p>
         <div class="ml-auto flex items-center gap-2">
           <div class="relative" data-menu>
             <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-menu-button
