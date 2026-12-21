@@ -44,6 +44,16 @@ function base_url(): string
     if ($base === null) {
         $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
         $base = rtrim(str_replace('\\', '/', dirname($script)), '/.');
+
+        // Hosting không đổi được document root (vd InfinityFree) dùng .htaccess ở thư mục gốc
+        // rewrite ngầm mọi request vào public/: URL người dùng gõ không chứa /public nên bỏ đoạn này
+        // để liên kết sinh ra không lộ /public. Khi URL có /public thật (XAMPP) thì giữ nguyên.
+        if (str_ends_with($base, '/public')) {
+            $uri = (string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+            if ($uri !== $base && !str_starts_with($uri, $base . '/')) {
+                $base = substr($base, 0, -strlen('/public'));
+            }
+        }
     }
 
     return $base;
