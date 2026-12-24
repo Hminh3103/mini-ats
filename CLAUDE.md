@@ -1,4 +1,0 @@
-@AGENTS.md
-
-## Claude-specific
-- ...
