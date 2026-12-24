@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Service\JobManageService;
 use App\Service\ServiceException;
 use App\Service\ValidationException;
+use Core\FormOnce;
 use Core\HttpException;
 use Core\Request;
 use Core\Response;
@@ -61,8 +62,20 @@ final class HrJobController extends ManageController
 
     private function persist(Request $request, ?int $id): Response
     {
+        // Chỉ luồng tạo mới cần chặn gửi lặp; cập nhật lặp lại không sinh thêm tin.
+        $formToken = $request->input('_form_token');
+        if ($id === null && FormOnce::isUsed($formToken)) {
+            return $this->redirectWith('/hr/jobs', 'info', 'Tin này đã được lưu trước đó, không tạo thêm bản mới.');
+        }
+
         try {
+            if ($id === null && !FormOnce::isValid($formToken)) {
+                throw new ValidationException([], 'Biểu mẫu không hợp lệ hoặc đã cũ. Vui lòng bấm "Lưu tin" lại.');
+            }
             $this->jobs->save($id, $this->companyId(), $this->userId(), $request->all());
+            if ($id === null) {
+                FormOnce::markUsed($formToken);
+            }
         } catch (ValidationException $e) {
             return $this->backWithErrors($id ? "/hr/jobs/$id/edit" : '/hr/jobs/create', $e, $request);
         } catch (ServiceException $e) {
