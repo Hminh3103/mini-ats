@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Core\Csrf;
+use Core\FormOnce;
 use Core\Session;
 
 /** Đọc cấu hình dạng "file.khoa.con", vd: config('app.mail.driver'). */
@@ -85,6 +86,12 @@ function asset(string $path): string
 function csrf_field(): string
 {
     return '<input type="hidden" name="_token" value="' . e(Csrf::token()) . '">';
+}
+
+/** Mã dùng một lần để gửi lặp cùng một form không tạo thêm bản ghi (xem Core\FormOnce). */
+function form_once_field(): string
+{
+    return '<input type="hidden" name="_form_token" value="' . e(FormOnce::token()) . '">';
 }
 
 /** Giá trị cũ của form sau khi redirect vì lỗi validate. */

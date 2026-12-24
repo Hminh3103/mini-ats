@@ -28,6 +28,7 @@ $selects = [
 
     <form class="card space-y-5 p-6" method="post" action="<?= e(url($job ? '/hr/jobs/' . $job['id'] : '/hr/jobs')) ?>">
         <?= csrf_field() ?>
+        <?= $job ? '' : form_once_field() ?>
 
         <div class="grid gap-4 sm:grid-cols-2">
             <?php foreach ($inputs as $key => [$label, $type]): ?>
@@ -64,7 +65,7 @@ $selects = [
 
         <div class="flex justify-end gap-2 border-t border-hairline pt-4">
             <a href="<?= e(url('/hr/jobs')) ?>" class="btn btn-secondary">Hủy bỏ</a>
-            <button type="submit" class="btn btn-primary">Lưu tin</button>
+            <button type="submit" class="btn btn-primary" data-submit-once>Lưu tin</button>
         </div>
     </form>
 </div>
