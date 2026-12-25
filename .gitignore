@@ -27,7 +27,11 @@ npm-debug.log*
 
 # ===== Ghi chú cá nhân =====
 /note.md
-
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+HANDOFF.md
+Mini_ATS_Yeu_Cau_Va_Nghiep_Vu.md
 # ===== Claude Code =====
 # Dự án chạy bằng XAMPP nên cấu hình Claude Code chỉ dùng trên máy cá nhân
 /.claude/
